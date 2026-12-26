@@ -1,0 +1,121 @@
+{
+  "i18n": {
+    "de": {
+      "serverTab": "Webserver",
+      "port": "REST-Port",
+      "host": "Bind-Adresse",
+      "publicHost": "Angezeigte Server-IP",
+      "categoriesTab": "Themenbereiche",
+      "selectedCategories": "Im Quiz berücksichtigte Themen",
+      "questionsTab": "Fragenpakete",
+      "questionPrompt": "Prompt zum Erzeugen eines Fragenpakets",
+      "importInstructions": "Fragenpaket importieren",
+      "serverHint": "Der Webserver startet standardmäßig ausgeschaltet. Über familienquiz.0.control.enabled kannst du ihn bei Bedarf ein- und ausschalten."
+    },
+    "en": {
+      "serverTab": "Web server",
+      "port": "REST port",
+      "host": "Bind address",
+      "publicHost": "Displayed server IP",
+      "categoriesTab": "Topics",
+      "selectedCategories": "Topics included in the quiz",
+      "questionsTab": "Question packs",
+      "questionPrompt": "Prompt for generating a question pack",
+      "importInstructions": "Import a question pack",
+      "serverHint": "The web server is disabled by default. Toggle familienquiz.0.control.enabled to start or stop it."
+    }
+  },
+  "type": "tabs",
+  "items": {
+    "serverTab": {
+      "type": "panel",
+      "label": "serverTab",
+      "items": {
+        "_serverHint": {
+          "type": "text",
+          "label": "serverHint",
+          "minRows": 2,
+          "maxRows": 4,
+          "readOnly": true,
+          "default": "Der Webserver startet standardmäßig ausgeschaltet. Über familienquiz.0.control.enabled kannst du ihn bei Bedarf ein- und ausschalten."
+        },
+        "port": {
+          "type": "port",
+          "label": "port",
+          "default": 8096,
+          "min": 1,
+          "max": 65535
+        },
+        "host": {
+          "type": "text",
+          "label": "host",
+          "default": "0.0.0.0"
+        },
+        "publicHost": {
+          "type": "text",
+          "label": "publicHost",
+          "default": "192.168.1.246"
+        }
+      }
+    },
+    "categoriesTab": {
+      "type": "panel",
+      "label": "categoriesTab",
+      "items": {
+        "selectedCategories": {
+          "type": "select",
+          "label": "selectedCategories",
+          "multiple": true,
+          "options": [
+            { "label": "Politik & Gesellschaft", "value": "Politik & Gesellschaft" },
+            { "label": "Musik", "value": "Musik" },
+            { "label": "Geographie", "value": "Geographie" },
+            { "label": "Geschichte", "value": "Geschichte" },
+            { "label": "Wissenschaft & Natur", "value": "Wissenschaft & Natur" },
+            { "label": "Film, TV & Serien", "value": "Film, TV & Serien" },
+            { "label": "Sport", "value": "Sport" },
+            { "label": "Literatur & Sprache", "value": "Literatur & Sprache" },
+            { "label": "Alltag, Essen & Kultur", "value": "Alltag, Essen & Kultur" },
+            { "label": "Kunst, Architektur & Religion", "value": "Kunst, Architektur & Religion" }
+          ],
+          "default": [
+            "Politik & Gesellschaft",
+            "Musik",
+            "Geographie",
+            "Geschichte",
+            "Wissenschaft & Natur",
+            "Film, TV & Serien",
+            "Sport",
+            "Literatur & Sprache",
+            "Alltag, Essen & Kultur",
+            "Kunst, Architektur & Religion"
+          ]
+        }
+      }
+    },
+    "questionsTab": {
+      "type": "panel",
+      "label": "questionsTab",
+      "items": {
+        "questionPrompt": {
+          "type": "text",
+          "label": "questionPrompt",
+          "minRows": 18,
+          "maxRows": 30,
+          "readOnly": true,
+          "copyToClipboard": true,
+          "default": "Erzeuge ein zusätzliches Fragenpaket für das Familienquiz. Gib ausschließlich valides JSON aus, ohne Markdown-Codeblock, Kommentare oder Text davor/danach. Ausgabeformat: {\"schemaVersion\":1,\"questions\":[...]}. Jede Frage muss diese Felder besitzen: id (eindeutig, ASCII, z. B. \"zusatz_geo_0001\"), category (genau einer der folgenden Bereiche: Politik & Gesellschaft, Musik, Geographie, Geschichte, Wissenschaft & Natur, Film, TV & Serien, Sport, Literatur & Sprache, Alltag, Essen & Kultur, Kunst, Architektur & Religion), difficulty (leicht|mittel|schwer|experte), points (100|200|300|400 passend zur Schwierigkeit), type (mc|text), question, answer, accepted_answers (Array mit answer und sinnvollen Schreibvarianten), source, source_url, explanation. Bei type=mc zusätzlich options: genau vier unterschiedliche Antworttexte, darunter genau die answer. Bei type=text kein options-Feld. Verwende geprüfte, eindeutige Fakten, keine mehrdeutigen oder zeitabhängigen Fragen. Bevorzuge eine verlässliche Quelle und eine direkte Quellen-URL pro Frage. Erzeuge nur die angeforderte Anzahl, keine vorhandenen IDs. Gewünschte Themen und Anzahl werden vom Benutzer vor diesem Prompt ergänzt."
+        },
+        "importInstructions": {
+          "type": "text",
+          "label": "importInstructions",
+          "minRows": 4,
+          "maxRows": 8,
+          "readOnly": true,
+          "copyToClipboard": true,
+          "default": "Lasse die KI die Ausgabe als Datei fragenpaket.json speichern. Öffne anschließend die Quiz-Hauptseite und wähle oben „Fragenpaket“; das JSON wird validiert und ohne Überschreiben bereits vorhandener IDs hinzugefügt. Erwartet wird ein Objekt mit schemaVersion=1 und einem questions-Array."
+        }
+      }
+    }
+  }
+}

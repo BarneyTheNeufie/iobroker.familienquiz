@@ -1,0 +1,1124 @@
+[
+  {
+    "id": "pol_0001",
+    "category": "Politik & Gesellschaft",
+    "difficulty": "leicht",
+    "points": 100,
+    "type": "mc",
+    "question": "Wie heißt das deutsche Parlament, das in Berlin im Reichstagsgebäude tagt?",
+    "answer": "Deutscher Bundestag",
+    "accepted_answers": [
+      "Deutscher Bundestag",
+      "Bundestag"
+    ],
+    "source": "Deutscher Bundestag",
+    "source_url": "https://www.bundestag.de",
+    "explanation": "",
+    "options": [
+      "Deutscher Bundestag",
+      "Bundesrat",
+      "Bundesversammlung",
+      "Europäisches Parlament"
+    ]
+  },
+  {
+    "id": "pol_0002",
+    "category": "Politik & Gesellschaft",
+    "difficulty": "leicht",
+    "points": 100,
+    "type": "text",
+    "question": "Wie heißt die Hauptstadt der Europäischen Union bzw. der Sitz der Europäischen Kommission?",
+    "answer": "Brüssel",
+    "accepted_answers": [
+      "Brüssel",
+      "Bruessel"
+    ],
+    "source": "Europäische Union",
+    "source_url": "https://www.wikidata.org/wiki/Q239",
+    "explanation": ""
+  },
+  {
+    "id": "pol_0003",
+    "category": "Politik & Gesellschaft",
+    "difficulty": "mittel",
+    "points": 200,
+    "type": "mc",
+    "question": "Welches deutsche Bundesland hat die meisten Einwohner?",
+    "answer": "Nordrhein-Westfalen",
+    "accepted_answers": [
+      "Nordrhein-Westfalen",
+      "NRW"
+    ],
+    "source": "Statistisches Bundesamt / Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q1198",
+    "explanation": "",
+    "options": [
+      "Nordrhein-Westfalen",
+      "Bayern",
+      "Baden-Württemberg",
+      "Niedersachsen"
+    ]
+  },
+  {
+    "id": "pol_0004",
+    "category": "Politik & Gesellschaft",
+    "difficulty": "mittel",
+    "points": 200,
+    "type": "text",
+    "question": "Wie heißt das höchste Gericht der Bundesrepublik Deutschland mit Sitz in Karlsruhe?",
+    "answer": "Bundesverfassungsgericht",
+    "accepted_answers": [
+      "Bundesverfassungsgericht",
+      "BVerfG"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q56025",
+    "explanation": ""
+  },
+  {
+    "id": "pol_0005",
+    "category": "Politik & Gesellschaft",
+    "difficulty": "schwer",
+    "points": 300,
+    "type": "mc",
+    "question": "In welchem Jahr wurde der Euro als Bargeld in Deutschland und elf weiteren Staaten eingeführt?",
+    "answer": "2002",
+    "accepted_answers": [
+      "2002"
+    ],
+    "source": "Europäische Zentralbank / Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q4916",
+    "explanation": "Als Buchgeld startete der Euro 1999, Scheine und Münzen kamen am 1. Januar 2002.",
+    "options": [
+      "2002",
+      "1999",
+      "2000",
+      "2004"
+    ]
+  },
+  {
+    "id": "pol_0006",
+    "category": "Politik & Gesellschaft",
+    "difficulty": "experte",
+    "points": 400,
+    "type": "text",
+    "question": "Wie heißt die Juristin und eine der vier „Mütter des Grundgesetzes“, die den Satz „Männer und Frauen sind gleichberechtigt“ durchsetzte?",
+    "answer": "Elisabeth Selbert",
+    "accepted_answers": [
+      "Elisabeth Selbert",
+      "Selbert"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q95986",
+    "explanation": ""
+  },
+  {
+    "id": "mus_0001",
+    "category": "Musik",
+    "difficulty": "leicht",
+    "points": 100,
+    "type": "mc",
+    "question": "Aus welcher Stadt stammen die Beatles?",
+    "answer": "Liverpool",
+    "accepted_answers": [
+      "Liverpool"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q1299",
+    "explanation": "",
+    "options": [
+      "Liverpool",
+      "Manchester",
+      "London",
+      "Birmingham"
+    ]
+  },
+  {
+    "id": "mus_0002",
+    "category": "Musik",
+    "difficulty": "leicht",
+    "points": 100,
+    "type": "text",
+    "question": "Wie heißt der berühmte Komponist der 9. Sinfonie („Ode an die Freude“)?",
+    "answer": "Ludwig van Beethoven",
+    "accepted_answers": [
+      "Ludwig van Beethoven",
+      "Beethoven"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q255",
+    "explanation": ""
+  },
+  {
+    "id": "mus_0003",
+    "category": "Musik",
+    "difficulty": "mittel",
+    "points": 200,
+    "type": "mc",
+    "question": "Wie viele Saiten hat eine klassische Akustikgitarre in der Standardstimmung?",
+    "answer": "6",
+    "accepted_answers": [
+      "6",
+      "sechs"
+    ],
+    "source": "Allgemeinwissen Musik",
+    "source_url": "https://www.wikidata.org/wiki/Q6607",
+    "explanation": "",
+    "options": [
+      "6",
+      "4",
+      "5",
+      "8"
+    ]
+  },
+  {
+    "id": "mus_0004",
+    "category": "Musik",
+    "difficulty": "mittel",
+    "points": 200,
+    "type": "text",
+    "question": "Wie hieß der legendäre Frontmann und Sänger der Rockband Queen?",
+    "answer": "Freddie Mercury",
+    "accepted_answers": [
+      "Freddie Mercury",
+      "Mercury"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q15869",
+    "explanation": ""
+  },
+  {
+    "id": "mus_0005",
+    "category": "Musik",
+    "difficulty": "schwer",
+    "points": 300,
+    "type": "mc",
+    "question": "Von welchem Komponisten stammt die berühmte Oper „Die Zauberflöte“?",
+    "answer": "Wolfgang Amadeus Mozart",
+    "accepted_answers": [
+      "Wolfgang Amadeus Mozart",
+      "Mozart"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q254",
+    "explanation": "",
+    "options": [
+      "Wolfgang Amadeus Mozart",
+      "Giuseppe Verdi",
+      "Johann Sebastian Bach",
+      "Richard Wagner"
+    ]
+  },
+  {
+    "id": "mus_0006",
+    "category": "Musik",
+    "difficulty": "experte",
+    "points": 400,
+    "type": "text",
+    "question": "Welcher deutsche Komponist vollendete 1722 den ersten Teil des „Wohltemperierten Klaviers“?",
+    "answer": "Johann Sebastian Bach",
+    "accepted_answers": [
+      "Johann Sebastian Bach",
+      "Bach"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q1339",
+    "explanation": ""
+  },
+  {
+    "id": "geo_0001",
+    "category": "Geographie",
+    "difficulty": "leicht",
+    "points": 100,
+    "type": "text",
+    "question": "Wie heißt die Hauptstadt von Frankreich?",
+    "answer": "Paris",
+    "accepted_answers": [
+      "Paris"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q90",
+    "explanation": ""
+  },
+  {
+    "id": "geo_0002",
+    "category": "Geographie",
+    "difficulty": "leicht",
+    "points": 100,
+    "type": "mc",
+    "question": "Welcher ist der flächenmäßig größte Kontinent der Erde?",
+    "answer": "Asien",
+    "accepted_answers": [
+      "Asien"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q48",
+    "explanation": "",
+    "options": [
+      "Asien",
+      "Afrika",
+      "Nordamerika",
+      "Europa"
+    ]
+  },
+  {
+    "id": "geo_0003",
+    "category": "Geographie",
+    "difficulty": "mittel",
+    "points": 200,
+    "type": "text",
+    "question": "Wie heißt die Hauptstadt von Australien?",
+    "answer": "Canberra",
+    "accepted_answers": [
+      "Canberra"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q3114",
+    "explanation": "Nicht Sydney oder Melbourne, sondern die eigens geplante Hauptstadt Canberra."
+  },
+  {
+    "id": "geo_0004",
+    "category": "Geographie",
+    "difficulty": "mittel",
+    "points": 200,
+    "type": "mc",
+    "question": "In welches Meer mündet die Donau in einem großen Delta?",
+    "answer": "Schwarzes Meer",
+    "accepted_answers": [
+      "Schwarzes Meer"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q1653",
+    "explanation": "",
+    "options": [
+      "Schwarzes Meer",
+      "Mittelmeer",
+      "Ostsee",
+      "Kaspisches Meer"
+    ]
+  },
+  {
+    "id": "geo_0005",
+    "category": "Geographie",
+    "difficulty": "schwer",
+    "points": 300,
+    "type": "text",
+    "question": "Welcher höchste Berg der Alpen liegt im Grenzgebiet zwischen Frankreich und Italien?",
+    "answer": "Mont Blanc",
+    "accepted_answers": [
+      "Mont Blanc",
+      "Monte Bianco"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q583",
+    "explanation": ""
+  },
+  {
+    "id": "geo_0006",
+    "category": "Geographie",
+    "difficulty": "experte",
+    "points": 400,
+    "type": "mc",
+    "question": "Welches Land besitzt weltweit die meisten Zeitzonen (inklusive Überseegebiete)?",
+    "answer": "Frankreich",
+    "accepted_answers": [
+      "Frankreich"
+    ],
+    "source": "Wikidata / Allgemeinwissen",
+    "source_url": "https://www.wikidata.org/wiki/Q142",
+    "explanation": "Durch seine Überseegebiete auf mehreren Ozeanen kommt Frankreich auf 12 Zeitzonen.",
+    "options": [
+      "Frankreich",
+      "Russland",
+      "USA",
+      "Kanada"
+    ]
+  },
+  {
+    "id": "his_0001",
+    "category": "Geschichte",
+    "difficulty": "leicht",
+    "points": 100,
+    "type": "mc",
+    "question": "In welchem Jahr fiel die Berliner Mauer?",
+    "answer": "1989",
+    "accepted_answers": [
+      "1989"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q5086",
+    "explanation": "Die Grenzöffnung fand am 9. November 1989 statt.",
+    "options": [
+      "1989",
+      "1990",
+      "1987",
+      "1991"
+    ]
+  },
+  {
+    "id": "his_0002",
+    "category": "Geschichte",
+    "difficulty": "leicht",
+    "points": 100,
+    "type": "text",
+    "question": "Wer betrat am 21. Juli 1969 (MEZ) als erster Mensch den Mond?",
+    "answer": "Neil Armstrong",
+    "accepted_answers": [
+      "Neil Armstrong",
+      "Armstrong"
+    ],
+    "source": "NASA / Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q1615",
+    "explanation": ""
+  },
+  {
+    "id": "his_0003",
+    "category": "Geschichte",
+    "difficulty": "mittel",
+    "points": 200,
+    "type": "mc",
+    "question": "In welchem Jahr begann die Französische Revolution mit dem Sturm auf die Bastille?",
+    "answer": "1789",
+    "accepted_answers": [
+      "1789"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q6534",
+    "explanation": "",
+    "options": [
+      "1789",
+      "1776",
+      "1815",
+      "1848"
+    ]
+  },
+  {
+    "id": "his_0004",
+    "category": "Geschichte",
+    "difficulty": "mittel",
+    "points": 200,
+    "type": "text",
+    "question": "Welcher Mainzer Goldschmied gilt als Erfinder des europäischen Buchdrucks mit beweglichen Metalllettern?",
+    "answer": "Johannes Gutenberg",
+    "accepted_answers": [
+      "Johannes Gutenberg",
+      "Gutenberg"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q8958",
+    "explanation": ""
+  },
+  {
+    "id": "his_0005",
+    "category": "Geschichte",
+    "difficulty": "schwer",
+    "points": 300,
+    "type": "mc",
+    "question": "Welcher Vertrag beendete im Jahr 1648 den Dreißigjährigen Krieg?",
+    "answer": "Westfälischer Frieden",
+    "accepted_answers": [
+      "Westfälischer Frieden"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q150995",
+    "explanation": "",
+    "options": [
+      "Westfälischer Frieden",
+      "Wiener Kongress",
+      "Vertrag von Verdun",
+      "Friede von Tilsit"
+    ]
+  },
+  {
+    "id": "his_0006",
+    "category": "Geschichte",
+    "difficulty": "experte",
+    "points": 400,
+    "type": "text",
+    "question": "Welcher römische Feldherr überquerte 49 v. Chr. den Fluss Rubikon?",
+    "answer": "Julius Caesar",
+    "accepted_answers": [
+      "Julius Caesar",
+      "Gaius Julius Caesar",
+      "Caesar",
+      "Cäsar"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q1048",
+    "explanation": ""
+  },
+  {
+    "id": "sci_0001",
+    "category": "Wissenschaft & Natur",
+    "difficulty": "leicht",
+    "points": 100,
+    "type": "text",
+    "question": "Welches chemische Symbol steht im Periodensystem für Gold?",
+    "answer": "Au",
+    "accepted_answers": [
+      "Au"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q897",
+    "explanation": "Abgeleitet vom lateinischen Wort „aurum“."
+  },
+  {
+    "id": "sci_0002",
+    "category": "Wissenschaft & Natur",
+    "difficulty": "leicht",
+    "points": 100,
+    "type": "mc",
+    "question": "Welcher Planet unseres Sonnensystems ist der Sonne am nächsten?",
+    "answer": "Merkur",
+    "accepted_answers": [
+      "Merkur"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q308",
+    "explanation": "",
+    "options": [
+      "Merkur",
+      "Venus",
+      "Mars",
+      "Erde"
+    ]
+  },
+  {
+    "id": "sci_0003",
+    "category": "Wissenschaft & Natur",
+    "difficulty": "mittel",
+    "points": 200,
+    "type": "mc",
+    "question": "Welches Gas macht mit rund 78 Prozent den größten Teil der Erdatmosphäre aus?",
+    "answer": "Stickstoff",
+    "accepted_answers": [
+      "Stickstoff"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q627",
+    "explanation": "",
+    "options": [
+      "Stickstoff",
+      "Sauerstoff",
+      "Kohlendioxid",
+      "Argon"
+    ]
+  },
+  {
+    "id": "sci_0004",
+    "category": "Wissenschaft & Natur",
+    "difficulty": "mittel",
+    "points": 200,
+    "type": "text",
+    "question": "Welches ist das größte Säugetier, das je auf der Erde gelebt hat?",
+    "answer": "Blauwal",
+    "accepted_answers": [
+      "Blauwal"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q42196",
+    "explanation": ""
+  },
+  {
+    "id": "sci_0005",
+    "category": "Wissenschaft & Natur",
+    "difficulty": "schwer",
+    "points": 300,
+    "type": "mc",
+    "question": "Wie heißt die kleinste Einheit eines lebenden Organismus, die alle Grundfunktionen des Lebens erfüllt?",
+    "answer": "Zelle",
+    "accepted_answers": [
+      "Zelle"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q7868",
+    "explanation": "",
+    "options": [
+      "Zelle",
+      "Atom",
+      "Molekül",
+      "Gewebe"
+    ]
+  },
+  {
+    "id": "sci_0006",
+    "category": "Wissenschaft & Natur",
+    "difficulty": "experte",
+    "points": 400,
+    "type": "text",
+    "question": "Welcher schottische Mediziner und Bakteriologe entdeckte 1928 zufällig das erste Antibiotikum Penicillin?",
+    "answer": "Alexander Fleming",
+    "accepted_answers": [
+      "Alexander Fleming",
+      "Fleming"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q37064",
+    "explanation": ""
+  },
+  {
+    "id": "fil_0001",
+    "category": "Film, TV & Serien",
+    "difficulty": "leicht",
+    "points": 100,
+    "type": "mc",
+    "question": "Wie heißt die bekannte ARD-Krimiserie, die jeden Sonntagabend um 20:15 Uhr läuft?",
+    "answer": "Tatort",
+    "accepted_answers": [
+      "Tatort"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q689438",
+    "explanation": "",
+    "options": [
+      "Tatort",
+      "Polizeiruf 110",
+      "Der Alte",
+      "Alarm für Cobra 11"
+    ]
+  },
+  {
+    "id": "fil_0002",
+    "category": "Film, TV & Serien",
+    "difficulty": "leicht",
+    "points": 100,
+    "type": "text",
+    "question": "Wie heißt die fiktive Zauberschule, die Harry Potter besucht?",
+    "answer": "Hogwarts",
+    "accepted_answers": [
+      "Hogwarts",
+      "Hogwarts-Schule für Hexerei und Zauberei"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q176132",
+    "explanation": ""
+  },
+  {
+    "id": "fil_0003",
+    "category": "Film, TV & Serien",
+    "difficulty": "mittel",
+    "points": 200,
+    "type": "mc",
+    "question": "Welcher Regisseur inszenierte Filmklassiker wie „Jurassic Park“, „E.T.“ und „Schindlers Liste“?",
+    "answer": "Steven Spielberg",
+    "accepted_answers": [
+      "Steven Spielberg",
+      "Spielberg"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q8877",
+    "explanation": "",
+    "options": [
+      "Steven Spielberg",
+      "James Cameron",
+      "Christopher Nolan",
+      "Martin Scorsese"
+    ]
+  },
+  {
+    "id": "fil_0004",
+    "category": "Film, TV & Serien",
+    "difficulty": "mittel",
+    "points": 200,
+    "type": "text",
+    "question": "Wie heißt die Zeichentrickfamilie aus Springfield mit Homer, Marge, Bart, Lisa und Maggie?",
+    "answer": "Die Simpsons",
+    "accepted_answers": [
+      "Die Simpsons",
+      "Simpsons",
+      "The Simpsons"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q886",
+    "explanation": ""
+  },
+  {
+    "id": "fil_0005",
+    "category": "Film, TV & Serien",
+    "difficulty": "schwer",
+    "points": 300,
+    "type": "mc",
+    "question": "In welchem Land wurde die Erfolgs-Trilogie „Der Herr der Ringe“ von Peter Jackson gedreht?",
+    "answer": "Neuseeland",
+    "accepted_answers": [
+      "Neuseeland"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q127367",
+    "explanation": "",
+    "options": [
+      "Neuseeland",
+      "Australien",
+      "Schottland",
+      "Island"
+    ]
+  },
+  {
+    "id": "fil_0006",
+    "category": "Film, TV & Serien",
+    "difficulty": "experte",
+    "points": 400,
+    "type": "text",
+    "question": "Wie heißt die Filmfigur aus „Zurück in die Zukunft“, die den DeLorean zur Zeitmaschine umbaut?",
+    "answer": "Doc Brown",
+    "accepted_answers": [
+      "Doc Brown",
+      "Emmett Brown",
+      "Dr. Emmett Brown",
+      "Doc"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q775498",
+    "explanation": ""
+  },
+  {
+    "id": "spo_0001",
+    "category": "Sport",
+    "difficulty": "leicht",
+    "points": 100,
+    "type": "mc",
+    "question": "Wie viele Spieler einer Fußballmannschaft stehen beim Anpfiff regulär auf dem Feld?",
+    "answer": "11",
+    "accepted_answers": [
+      "11",
+      "elf"
+    ],
+    "source": "FIFA / DFB",
+    "source_url": "https://www.wikidata.org/wiki/Q2736",
+    "explanation": "",
+    "options": [
+      "11",
+      "10",
+      "12",
+      "9"
+    ]
+  },
+  {
+    "id": "spo_0002",
+    "category": "Sport",
+    "difficulty": "leicht",
+    "points": 100,
+    "type": "text",
+    "question": "In welchem Jahr gewann Deutschland in Rio de Janeiro seinen vierten Fußball-Weltmeistertitel der Männer?",
+    "answer": "2014",
+    "accepted_answers": [
+      "2014"
+    ],
+    "source": "FIFA / Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q79859",
+    "explanation": ""
+  },
+  {
+    "id": "spo_0003",
+    "category": "Sport",
+    "difficulty": "mittel",
+    "points": 200,
+    "type": "mc",
+    "question": "Wie lang ist ein olympischer Marathonlauf?",
+    "answer": "42,195 km",
+    "accepted_answers": [
+      "42,195 km",
+      "42,195"
+    ],
+    "source": "World Athletics / Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q40244",
+    "explanation": "",
+    "options": [
+      "42,195 km",
+      "40,000 km",
+      "45,500 km",
+      "38,250 km"
+    ]
+  },
+  {
+    "id": "spo_0004",
+    "category": "Sport",
+    "difficulty": "mittel",
+    "points": 200,
+    "type": "text",
+    "question": "Wie heißt das berühmte Grand-Slam-Tennisturnier auf Rasen in London?",
+    "answer": "Wimbledon",
+    "accepted_answers": [
+      "Wimbledon"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q41520",
+    "explanation": ""
+  },
+  {
+    "id": "spo_0005",
+    "category": "Sport",
+    "difficulty": "schwer",
+    "points": 300,
+    "type": "mc",
+    "question": "Wie viele Ringe hat das offizielle Symbol der Olympischen Spiele?",
+    "answer": "5",
+    "accepted_answers": [
+      "5",
+      "fünf"
+    ],
+    "source": "IOC / Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q5389",
+    "explanation": "",
+    "options": [
+      "5",
+      "4",
+      "6",
+      "7"
+    ]
+  },
+  {
+    "id": "spo_0006",
+    "category": "Sport",
+    "difficulty": "experte",
+    "points": 400,
+    "type": "text",
+    "question": "Welcher deutsche Basketballstar spielte 21 Saisons für die Dallas Mavericks und wurde 2011 NBA-Champion?",
+    "answer": "Dirk Nowitzki",
+    "accepted_answers": [
+      "Dirk Nowitzki",
+      "Nowitzki"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q44068",
+    "explanation": ""
+  },
+  {
+    "id": "lit_0001",
+    "category": "Literatur & Sprache",
+    "difficulty": "leicht",
+    "points": 100,
+    "type": "text",
+    "question": "Wer schrieb das Drama „Faust“?",
+    "answer": "Johann Wolfgang von Goethe",
+    "accepted_answers": [
+      "Johann Wolfgang von Goethe",
+      "Goethe"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q5879",
+    "explanation": ""
+  },
+  {
+    "id": "lit_0002",
+    "category": "Literatur & Sprache",
+    "difficulty": "leicht",
+    "points": 100,
+    "type": "mc",
+    "question": "Welche Kinderbuchautorin erfand „Pippi Langstrumpf“?",
+    "answer": "Astrid Lindgren",
+    "accepted_answers": [
+      "Astrid Lindgren",
+      "Lindgren"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q55767",
+    "explanation": "",
+    "options": [
+      "Astrid Lindgren",
+      "Erich Kästner",
+      "Otfried Preußler",
+      "Cornelia Funke"
+    ]
+  },
+  {
+    "id": "lit_0003",
+    "category": "Literatur & Sprache",
+    "difficulty": "mittel",
+    "points": 200,
+    "type": "mc",
+    "question": "Wie nennt man ein Wort, das vorwärts und rückwärts gelesen gleich bleibt (z. B. „Anna“ oder „Lagerregal“)?",
+    "answer": "Palindrom",
+    "accepted_answers": [
+      "Palindrom"
+    ],
+    "source": "Duden / Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q12321",
+    "explanation": "",
+    "options": [
+      "Palindrom",
+      "Synonym",
+      "Anagramm",
+      "Metapher"
+    ]
+  },
+  {
+    "id": "lit_0004",
+    "category": "Literatur & Sprache",
+    "difficulty": "mittel",
+    "points": 200,
+    "type": "text",
+    "question": "Wie heißt der Autor des Romans „Die unendliche Geschichte“ und von „Momo“?",
+    "answer": "Michael Ende",
+    "accepted_answers": [
+      "Michael Ende",
+      "Ende"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q76498",
+    "explanation": ""
+  },
+  {
+    "id": "lit_0005",
+    "category": "Literatur & Sprache",
+    "difficulty": "schwer",
+    "points": 300,
+    "type": "mc",
+    "question": "Von welchem englischen Dramatiker stammt die Tragödie „Romeo und Julia“?",
+    "answer": "William Shakespeare",
+    "accepted_answers": [
+      "William Shakespeare",
+      "Shakespeare"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q692",
+    "explanation": "",
+    "options": [
+      "William Shakespeare",
+      "Charles Dickens",
+      "Oscar Wilde",
+      "George Orwell"
+    ]
+  },
+  {
+    "id": "lit_0006",
+    "category": "Literatur & Sprache",
+    "difficulty": "experte",
+    "points": 400,
+    "type": "text",
+    "question": "Welcher deutsche Schriftsteller veröffentlichte 1929 den Antikriegsroman „Im Westen nichts Neues“?",
+    "answer": "Erich Maria Remarque",
+    "accepted_answers": [
+      "Erich Maria Remarque",
+      "Remarque"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q47293",
+    "explanation": ""
+  },
+  {
+    "id": "all_0001",
+    "category": "Alltag, Essen & Kultur",
+    "difficulty": "leicht",
+    "points": 100,
+    "type": "mc",
+    "question": "Aus welchem Land stammt das klassische Gericht Paella?",
+    "answer": "Spanien",
+    "accepted_answers": [
+      "Spanien"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q191685",
+    "explanation": "",
+    "options": [
+      "Spanien",
+      "Italien",
+      "Portugal",
+      "Griechenland"
+    ]
+  },
+  {
+    "id": "all_0002",
+    "category": "Alltag, Essen & Kultur",
+    "difficulty": "leicht",
+    "points": 100,
+    "type": "text",
+    "question": "Welche Zutat sorgt in klassischer italienischer Pesto alla Genovese für die grüne Farbe?",
+    "answer": "Basilikum",
+    "accepted_answers": [
+      "Basilikum"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q9896",
+    "explanation": ""
+  },
+  {
+    "id": "all_0003",
+    "category": "Alltag, Essen & Kultur",
+    "difficulty": "mittel",
+    "points": 200,
+    "type": "mc",
+    "question": "Welche Währung verwendet man in der Schweiz?",
+    "answer": "Schweizer Franken",
+    "accepted_answers": [
+      "Schweizer Franken",
+      "Franken",
+      "CHF"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q25344",
+    "explanation": "",
+    "options": [
+      "Schweizer Franken",
+      "Euro",
+      "Schweizer Krone",
+      "Pfund"
+    ]
+  },
+  {
+    "id": "all_0004",
+    "category": "Alltag, Essen & Kultur",
+    "difficulty": "mittel",
+    "points": 200,
+    "type": "text",
+    "question": "In welcher deutschen Stadt findet jedes Jahr im September/Oktober das größte Volksfest der Welt, das Oktoberfest, statt?",
+    "answer": "München",
+    "accepted_answers": [
+      "München",
+      "Muenchen"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q1726",
+    "explanation": ""
+  },
+  {
+    "id": "all_0005",
+    "category": "Alltag, Essen & Kultur",
+    "difficulty": "schwer",
+    "points": 300,
+    "type": "mc",
+    "question": "Was bedeutet die Abkürzung „LED“ in der Beleuchtungstechnik?",
+    "answer": "Leuchtdiode",
+    "accepted_answers": [
+      "Leuchtdiode",
+      "Light Emitting Diode"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q25504",
+    "explanation": "",
+    "options": [
+      "Leuchtdiode",
+      "Licht-Energie-Detektor",
+      "Langzeit-Elektro-Display",
+      "Low-Energy-Device"
+    ]
+  },
+  {
+    "id": "all_0006",
+    "category": "Alltag, Essen & Kultur",
+    "difficulty": "experte",
+    "points": 400,
+    "type": "text",
+    "question": "Aus welchem Getreide wird das japanische Nationalgetränk Sake traditionell gebraut?",
+    "answer": "Reis",
+    "accepted_answers": [
+      "Reis"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q170210",
+    "explanation": ""
+  },
+  {
+    "id": "art_0001",
+    "category": "Kunst, Architektur & Religion",
+    "difficulty": "leicht",
+    "points": 100,
+    "type": "mc",
+    "question": "In welchem Museum in Paris hängt das weltberühmte Gemälde „Mona Lisa“?",
+    "answer": "Louvre",
+    "accepted_answers": [
+      "Louvre"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q19675",
+    "explanation": "",
+    "options": [
+      "Louvre",
+      "Musée d’Orsay",
+      "Centre Pompidou",
+      "Prado"
+    ]
+  },
+  {
+    "id": "art_0002",
+    "category": "Kunst, Architektur & Religion",
+    "difficulty": "leicht",
+    "points": 100,
+    "type": "text",
+    "question": "Wie heißt die berühmte gotische Kathedrale direkt am Hauptbahnhof von Köln?",
+    "answer": "Kölner Dom",
+    "accepted_answers": [
+      "Kölner Dom",
+      "Dom zu Köln",
+      "Hohe Domkirche zu Köln"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q4176",
+    "explanation": ""
+  },
+  {
+    "id": "art_0003",
+    "category": "Kunst, Architektur & Religion",
+    "difficulty": "mittel",
+    "points": 200,
+    "type": "mc",
+    "question": "Welcher Künstler malte das weltbekannte Gemälde „Sternennacht“?",
+    "answer": "Vincent van Gogh",
+    "accepted_answers": [
+      "Vincent van Gogh",
+      "van Gogh"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q5582",
+    "explanation": "",
+    "options": [
+      "Vincent van Gogh",
+      "Claude Monet",
+      "Pablo Picasso",
+      "Salvador Dalí"
+    ]
+  },
+  {
+    "id": "art_0004",
+    "category": "Kunst, Architektur & Religion",
+    "difficulty": "mittel",
+    "points": 200,
+    "type": "text",
+    "question": "In welcher spanischen Stadt steht die berühmte Basilika „Sagrada Família“ von Antoni Gaudí?",
+    "answer": "Barcelona",
+    "accepted_answers": [
+      "Barcelona"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q1492",
+    "explanation": ""
+  },
+  {
+    "id": "art_0005",
+    "category": "Kunst, Architektur & Religion",
+    "difficulty": "schwer",
+    "points": 300,
+    "type": "mc",
+    "question": "Wie nennt man im Christentum die 40-tägige Vorbereitungszeit auf Ostern (ohne Sonntage)?",
+    "answer": "Fastenzeit",
+    "accepted_answers": [
+      "Fastenzeit",
+      "Passionszeit"
+    ],
+    "source": "Allgemeinwissen Religion",
+    "source_url": "https://www.wikidata.org/wiki/Q82866",
+    "explanation": "",
+    "options": [
+      "Fastenzeit",
+      "Adventszeit",
+      "Pfingstzeit",
+      "Epiphanias"
+    ]
+  },
+  {
+    "id": "art_0006",
+    "category": "Kunst, Architektur & Religion",
+    "difficulty": "experte",
+    "points": 400,
+    "type": "text",
+    "question": "Welcher italienische Künstler schuf um 1508 bis 1512 die berühmten Deckenfresken der Sixtinischen Kapelle?",
+    "answer": "Michelangelo",
+    "accepted_answers": [
+      "Michelangelo",
+      "Michelangelo Buonarroti"
+    ],
+    "source": "Wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q5592",
+    "explanation": ""
+  }
+]

@@ -1,0 +1,28 @@
+Hier eigene Audio-Dateien (z. B. MP3, M4A, OGG) ablegen – z. B. track_001.mp3.
+
+WICHTIG:
+1. Mit dem Hilfsskript scripts/prepare_audio.sh kannst du Songs auf z. B. 20 Sekunden zuschneiden
+   und ALLE ID3-Tags/Metadaten entfernen, damit niemand im Browser den Titel sehen kann.
+2. Danach trägst du jeden Track in data/audio_tracks.json ein:
+
+[
+  {
+    "id": "aud_0001",
+    "category": "Musik",
+    "difficulty": "leicht",
+    "question": "Wie heißt dieser Song?",
+    "audio_file": "track_001.mp3",
+    "start_sec": 0,
+    "duration_sec": 20,
+    "hint_start_sec": 20,
+    "hint_duration_sec": 15,
+    "answer": "Beispieltitel",
+    "accepted_answers": ["Beispieltitel", "Beispiel Titel"],
+    "source": "Eigene Sammlung"
+  }
+]
+
+Optional: Wenn du statt Freitext eine Vierer-Auswahl möchtest, ergänze einfach:
+  "options": ["Beispieltitel", "Falsch A", "Falsch B", "Falsch C"]
+
+Solange data/audio_tracks.json leer ist, erscheinen im Spiel keine Audio-Fragen.

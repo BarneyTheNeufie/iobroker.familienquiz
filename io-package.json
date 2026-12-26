@@ -1,0 +1,109 @@
+{
+  "common": {
+    "name": "familienquiz",
+    "version": "1.3.0",
+    "title": "Familienquiz",
+    "titleLang": {
+      "de": "Familienquiz",
+      "en": "Family Quiz"
+    },
+    "desc": {
+      "de": "Lokales Familienquiz mit REST-API und Browseroberfläche für Hauptbildschirm und Smartphones.",
+      "en": "Local family quiz with a REST API and browser interface for host and smartphones."
+    },
+    "authors": [
+      "Familienquiz"
+    ],
+    "licenseInformation": {
+      "type": "free",
+      "license": "MIT"
+    },
+    "platform": "Javascript/Node.js",
+    "main": "main.js",
+    "mode": "daemon",
+    "type": "web",
+    "compact": true,
+    "connectionType": "local",
+    "dataSource": "push",
+    "adminUI": {
+      "config": "json"
+    },
+    "dependencies": [
+      {
+        "js-controller": ">=5.0.0"
+      }
+    ]
+  },
+  "native": {
+    "port": 8096,
+    "host": "0.0.0.0",
+    "publicHost": "192.168.1.246",
+    "selectedCategories": [
+      "Politik & Gesellschaft",
+      "Musik",
+      "Geographie",
+      "Geschichte",
+      "Wissenschaft & Natur",
+      "Film, TV & Serien",
+      "Sport",
+      "Literatur & Sprache",
+      "Alltag, Essen & Kultur",
+      "Kunst, Architektur & Religion"
+    ]
+  },
+  "instanceObjects": [
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": "Information"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "name": "Adapter verbunden",
+        "type": "boolean",
+        "role": "indicator.connected",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.url",
+      "type": "state",
+      "common": {
+        "name": "Quiz-URL",
+        "type": "string",
+        "role": "text.url",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "control",
+      "type": "channel",
+      "common": {
+        "name": "Steuerung"
+      },
+      "native": {}
+    },
+    {
+      "_id": "control.enabled",
+      "type": "state",
+      "common": {
+        "name": "Quiz-Webserver aktiv",
+        "type": "boolean",
+        "role": "switch",
+        "read": true,
+        "write": true,
+        "def": false
+      },
+      "native": {}
+    }
+  ]
+}

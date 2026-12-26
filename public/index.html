@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Familienquiz – Hauptbildschirm</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="/images/logo-blau.png" alt="Barney The Neufie" />
+      <span>Familienquiz</span>
+      <span id="testModeBadge" class="badge warn hidden">🧪 TESTMODUS</span>
+      <span id="topProgress" class="badge accent hidden"></span>
+    </div>
+    <div class="topbar-actions">
+      <button id="btnUndo" class="btn-sm hidden" title="Letzte Wertung rückgängig machen">↩ Rückgängig</button>
+      <button id="btnStats" class="btn-sm">📊 Statistik</button>
+      <button id="btnFullscreen" class="btn-sm">⛶ Vollbild</button>
+      <button id="btnLobby" class="btn-sm hidden">⏹ Zur Lobby</button>
+      <label class="btn-sm import-questions-button" for="questionPackInput">📥 Fragenpaket</label>
+      <input id="questionPackInput" class="hidden" type="file" accept=".json,application/json" />
+    </div>
+  </header>
+
+  <div id="noticeBar" class="notice-bar hidden"></div>
+
+  <main class="container">
+    <!-- Persistent Scoreboard (nur aktive/verbundene Spieler) -->
+    <section id="scoreStrip" class="score-strip hidden"></section>
+
+    <!-- LOBBY (TV-optimiert: groß, klar, wenig Ballast) -->
+    <section id="viewLobby" class="lobby-grid">
+      <div class="card qr-panel tv-hero-qr">
+        <div class="tv-eyebrow">Jetzt per Handy beitreten</div>
+        <img id="qrImg" alt="QR-Code für Spielerseite" src="" />
+        <div id="lanUrl" class="lan-url">http://192.168.1.246:8096/play</div>
+        <div id="lobbyPlayersBadge" class="badge gold tv-badge-lg">0 / 3 Spieler verbunden</div>
+        <div class="tv-eyebrow">Quiz mit Moderatorsteuerung auf dem Handy</div>
+      </div>
+
+      <div class="card tv-setup-card">
+        <h2 class="tv-title">Familien-Quiz</h2>
+        <div class="form-grid">
+          <label class="field">
+            Spieler
+            <input id="cfgMaxPlayers" type="number" min="1" max="20" value="3" />
+          </label>
+          <label class="field">
+            Fragen
+            <input id="cfgRoundCount" type="number" min="1" max="500" value="20" />
+          </label>
+          <label class="field">
+            Modus
+            <select id="cfgMode">
+              <option value="sequential">Abwechselnd (Zufall)</option>
+              <option value="board">Kategorienbrett</option>
+            </select>
+          </label>
+          <label class="field">
+            Fragetyp
+            <select id="cfgTypeFilter">
+              <option value="all">Gemischt (MC + Freitext)</option>
+              <option value="mc">Nur Auswahl (MC)</option>
+              <option value="text">Nur Freitext</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="poolSummary" class="tv-pool-summary"></div>
+
+        <div class="tv-lobby-buttons">
+          <button id="btnStartGame" class="btn-primary btn-lg">▶ Spiel starten</button>
+          <button id="btnTestGame" class="btn-warn btn-lg">🧪 Test-Quiz (3 Fragen)</button>
+        </div>
+
+        <details class="tv-details">
+          <summary>⚙️ Themengebiete &amp; Audio anpassen</summary>
+          <label class="field" style="margin: 12px 0;">
+            <span>
+              <input id="cfgIncludeAudio" type="checkbox" checked />
+              Lokale Audio-Fragen <span id="audioPoolHint" style="color: var(--muted); font-weight: 500;"></span>
+            </span>
+          </label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <button id="btnCatsAll" class="btn-sm">Alle</button>
+            <button id="btnReloadPool" class="btn-sm">Pool neu laden</button>
+            <button id="btnResetUsed" class="btn-sm">Gespielte zurücksetzen</button>
+          </div>
+          <div id="catChecks" class="cat-checks"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- BOARD -->
+    <section id="viewBoard" class="hidden">
+      <div class="board-header">
+        <div>
+          <h2 id="boardPrompt" style="margin:0; font-size:2rem;">Kategorie wählen</h2>
+        </div>
+        <button id="btnRandomFromBoard" class="btn-primary">🎲 Zufällige Frage</button>
+      </div>
+      <div id="boardGrid" class="board-grid"></div>
+    </section>
+
+    <!-- ANSWERING & EVALUATING -->
+    <section id="viewQuestion" class="question-stage hidden">
+      <div class="q-meta">
+        <span id="qCategory" class="badge accent"></span>
+        <span id="qDifficulty" class="badge gold"></span>
+        <span id="qPoints" class="badge ok"></span>
+        <span id="qTypeBadge" class="badge"></span>
+      </div>
+
+      <div id="qText" class="q-text"></div>
+
+      <div id="audioBox" class="audio-box hidden">
+        <div style="font-weight:700; margin-bottom:10px;">🎧 Audio-Frage</div>
+        <audio id="audioPlayer" preload="auto" controlsList="nodownload noplaybackrate" style="width:100%;"></audio>
+        <div style="display:flex; justify-content:center; gap:10px; margin-top:12px; flex-wrap:wrap;">
+          <button id="btnPlayClip" class="btn-primary btn-sm">▶ Abspielen</button>
+          <button id="btnPlayHint" class="btn-sm hidden">🎵 Hinweis</button>
+          <button id="btnStopAudio" class="btn-sm">⏹ Stopp</button>
+        </div>
+        <div id="audioStatus" style="color:var(--muted); font-size:0.9rem; margin-top:8px;"></div>
+      </div>
+
+      <div id="mcDisplay" class="mc-display-grid hidden"></div>
+
+      <div id="answeringControls" style="margin-top:20px;">
+        <p style="font-size:1.25rem; color:var(--muted); margin:0 0 14px;">
+          Eingabe auf dem Handy – Auswertung startet automatisch, sobald alle fertig sind.
+        </p>
+        <button id="btnForceEval" class="btn-sm">⏭ Eingabe jetzt beenden &amp; auswerten</button>
+      </div>
+
+      <div id="evalSection" class="hidden">
+        <div class="solution-box">
+          <div class="sol-label">Richtige Antwort</div>
+          <div id="solAnswer" class="sol-answer"></div>
+          <div id="solExplanation" class="sol-meta"></div>
+          <div id="solSource" class="sol-meta"></div>
+        </div>
+
+        <div id="evalList" class="eval-list"></div>
+
+        <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+          <button id="btnFinalizeNext" class="btn-primary btn-lg">Nächste Frage →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMMARY -->
+    <section id="viewSummary" class="card hidden" style="text-align:center;">
+      <h2 id="summaryTitle" style="font-size:2.4rem; color:var(--gold);">🏆 Spielrunde beendet!</h2>
+      <div id="summaryRanking" style="max-width:760px; margin:20px auto; text-align:left;"></div>
+      <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:24px;">
+        <button id="btnRestartSame" class="btn-primary btn-lg">🔁 Neue Runde</button>
+        <button id="btnSummaryTest" class="btn-warn btn-lg">🧪 Test-Quiz</button>
+        <button id="btnSummaryStats" class="btn-lg">📊 Statistik</button>
+        <button id="btnSummaryLobby" class="btn-lg">Zur Lobby</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Stats Modal -->
+  <div id="statsModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+        <h2 style="margin:0;">📊 Langzeit-Statistik</h2>
+        <div style="display:flex; gap:10px;">
+          <a class="btn btn-sm" href="/api/stats/export.csv">⬇ CSV-Export</a>
+          <button id="btnCloseStats" class="btn-sm">✖ Schließen</button>
+        </div>
+      </div>
+      <div id="statsContent"></div>
+    </div>
+  </div>
+
+  <script src="/js/rest-client.js"></script>
+  <script src="/js/host.js"></script>
+</body>
+</html>

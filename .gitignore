@@ -1,0 +1,11 @@
+node_modules/
+npm-debug.log*
+data/used_questions.json
+data/stats.json
+data/questions.json.tmp.*
+data/stats.json.tmp.*
+data/used_questions.json.tmp.*
+quizgame-lan.zip
+*.log
+__pycache__/
+*.py[cod]

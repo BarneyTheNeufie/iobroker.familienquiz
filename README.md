@@ -1,0 +1,77 @@
+# Familienquiz für ioBroker
+
+Ein lokales Mehrspieler-Quiz für Hauptbildschirm und Smartphones. Die Browserseiten verwenden ausschließlich eine REST-API mit Aktualisierung im Sekundentakt. Es wird keine Cloud-Verbindung benötigt.
+
+## Adapter installieren
+
+Im ioBroker-Verzeichnis:
+
+```bash
+iobroker url https://github.com/BarneyTheNeufie/iobroker.familienquiz
+iobroker add familienquiz --enabled
+```
+
+In der ioBroker-Adminoberfläche die Instanz `familienquiz.0` öffnen. Sie startet zunächst **ohne Webserver**. Schalte den Datenpunkt `familienquiz.0.control.enabled` auf `true`, wenn du das Quiz verwenden möchtest. Zum Abschalten auf `false` setzen; der HTTP-Listener wird geschlossen und der Port freigegeben.
+
+Der Standardport ist `8096`. Die bestehende Watch-Voice-/REST-API auf `8093` wird vom Quizadapter nicht verwendet oder verändert. Eine ältere Quizinstallation kann während der Prüfung separat auf `8095` betrieben werden.
+
+Wenn der Webserver eingeschaltet ist:
+
+- Hauptbildschirm: `http://<ioBroker-IP>:8096/`
+- Smartphones: `http://<ioBroker-IP>:8096/play`
+
+Die Adapterinstanz zeigt die Quiz-URL und den Laufzustand zusätzlich in `familienquiz.0.info.url` und `familienquiz.0.info.connection`.
+
+## Spielablauf und Moderator
+
+Spieler treten über die Handys bei. Vor jeder neuen Runde übernimmt genau ein Spieler durch **„Moderator werden“** die Moderation. Der erste erfolgreiche Anspruch erhält die Rolle für die anstehende Runde. Nur dieses Handy erhält die Spielstart-, Nächste-Frage-, Kategorienbrett-, Auswertungs- und Lobby-Steuerung. Die übrigen Handys können normal antworten und abstimmen. Der Hauptbildschirm ist eine Anzeige ohne Spielsteuerung.
+
+Nach Ende oder Abbruch der Runde wird die Moderatorrolle freigegeben. Für die nächste Runde muss sie erneut übernommen werden.
+
+## Themenbereiche
+
+Unter den Einstellungen von `familienquiz.0` können Themen ausgewählt werden, die im Quizpool berücksichtigt werden. Die Auswahl ist optional: bei leerer oder fehlender Auswahl verwendet der Adapter alle verfügbaren Themen. Änderungen werden beim nächsten Start der Quiz-Webseite bzw. beim Neustart der Adapterinstanz übernommen.
+
+## Zusätzliche Fragenpakete
+
+Die Instanzeinstellungen enthalten einen kopierbaren Prompt für ein KI-Modell. Ergänze darin die gewünschte Anzahl und gewünschte Themen. Der Prompt verlangt **ausschließlich** eine exportierbare JSON-Datei nach `question-pack.schema.json`, ohne Markdown-Zaun oder Begleittext. Das Beispiel `data/question-pack.example.json` zeigt ein Paket.
+
+In der Lobby des Hauptbildschirms **„Fragenpaket“** wählen und die erzeugte JSON-Datei öffnen. Der Import:
+
+- prüft Schema, Themenbereich, Schwierigkeit, Punkte, Antwort und Quellen-URL,
+- verlangt bei Multiple-Choice genau vier eindeutige Optionen mit richtiger Antwort,
+- fügt neue Fragen hinzu, überschreibt keine vorhandenen IDs,
+- ist nur in der Lobby möglich.
+
+Das Paket wird im Datenverzeichnis dieser Adapterinstanz gespeichert. Gespielte Fragen und Statistiken bleiben getrennt von anderen Quizinstallationen.
+
+## Daten und Audio
+
+Fragen, Pakete, gespielte IDs, Statistiken und Audio-Konfiguration werden im ioBroker-Instanzdatenordner `iobroker-data/familienquiz.0` gespeichert. Audiodateien gehören nach `media/audio` innerhalb dieses Ordners und werden in `audio_tracks.json` beschrieben.
+
+## Lokale Entwicklung und Tests
+
+```bash
+npm install
+npm test
+python3 scripts/validate_questions.py
+```
+
+Der REST-Integrationstest deckt Beitritt, Moderatorrechte, Spielerplatzeinstellung, erste Frage und Fragenpaket-Import ab.
+
+## REST-API
+
+- `GET /api/version`
+- `GET /api/state?role=host`
+- `GET /api/state?role=player&playerId=<id>&clientId=<browser-id>`
+- `POST /api/action/<event>` mit JSON `{ "role": "player", "clientId": "...", "playerId": "...", "payload": ... }`
+- `POST /api/questions/import` mit einem Fragenpaket
+- `GET /api/pool`, Statistik-Endpunkte und CSV-Export
+
+Die Schnittstelle ist für ein privates Heimnetz vorgesehen. Es wird kein zusätzlicher Zugriffstoken eingerichtet. Der REST-Endpunkt akzeptiert Spielsteuerung nur vom aktuellen Moderator-Spieler.
+
+Weitere Details: [Adapterbetrieb](docs/ADAPTER.md) und [Fragenpakete](docs/FRAGENPAKETE.md).
+
+## Logo und Lizenz
+
+Das Familienquiz verwendet das bereitgestellte Barney-The-Neufie-Logo. Der Adaptercode wird unter MIT lizenziert; das Logo ist marken-/urheberrechtliches Material und wird durch die MIT-Lizenz nicht zur beliebigen Weiterverwendung freigegeben.

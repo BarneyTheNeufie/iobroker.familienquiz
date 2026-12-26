@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "zusatz_musik_0001",
+      "category": "Musik",
+      "difficulty": "leicht",
+      "points": 100,
+      "type": "mc",
+      "question": "Welche Instrumentenfamilie umfasst die Violine?",
+      "answer": "Streichinstrumente",
+      "accepted_answers": [
+        "Streichinstrumente",
+        "Streicher"
+      ],
+      "source": "Royal Academy of Music",
+      "source_url": "https://www.ram.ac.uk/",
+      "explanation": "Die Violine wird mit einem Bogen gestrichen und gehört zu den Streichinstrumenten.",
+      "options": [
+        "Streichinstrumente",
+        "Holzblasinstrumente",
+        "Blechblasinstrumente",
+        "Schlaginstrumente"
+      ]
+    }
+  ]
+}

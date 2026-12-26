@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+  <title>Familienquiz – Spielersteuerung</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="player-shell">
+    <header class="p-header">
+      <div class="p-header-left">
+        <div class="p-brand">
+          <img class="p-brand-logo" src="/images/logo-blau.png" alt="Barney The Neufie" />
+          <div id="pNameHeader" class="p-name-title">Familienquiz</div>
+        </div>
+        <div id="pSubHeader" class="p-sub-title">Lokales Heimnetz-Spiel</div>
+      </div>
+      <div class="p-header-right">
+        <span id="pTestBadge" class="badge warn hidden">🧪 TEST</span>
+        <span id="pScoreHeader" class="badge gold hidden">0 Pkt.</span>
+        <button id="pBtnLeave" class="btn-sm hidden" title="Spiel verlassen">🚪</button>
+      </div>
+    </header>
+
+    <div id="pError" class="p-error hidden"></div>
+
+    <!-- Join Screen -->
+    <section id="pViewJoin" class="p-card">
+      <h2 style="margin:0;">Mitspielen</h2>
+      <p style="margin:0; color:var(--muted);">Gib deinen Namen ein. Alles wird bequem vom Handy aus gesteuert.</p>
+      <div class="p-join-row">
+        <input id="pNameInput" class="p-input" type="text" maxlength="24" placeholder="Dein Name" autocomplete="nickname" />
+        <button id="pBtnJoin" class="btn-primary btn-lg">Beitreten</button>
+      </div>
+    </section>
+
+    <!-- Lobby Control on Phone -->
+    <section id="pViewLobby" class="p-card hidden">
+      <div class="p-split">
+        <div class="p-split-main">
+          <div style="font-size:2rem;">✅</div>
+          <h2 id="pLobbyTitle" style="margin:0;">Bereit!</h2>
+          <p id="pLobbyText" style="margin:0; color:var(--muted);"></p>
+          <p id="pModeratorStatus" class="p-moderator-status"></p>
+          <button id="pBtnClaimModerator" class="btn-primary btn-lg hidden">🎤 Moderator werden</button>
+        </div>
+        <div id="pModeratorControls" class="p-split-side hidden">
+          <label class="field">
+            Spielerplätze
+            <select id="pMaxPlayers">
+              <option value="1">1 Spieler</option>
+              <option value="2">2 Spieler</option>
+              <option value="3">3 Spieler</option>
+              <option value="4">4 Spieler</option>
+              <option value="5">5 Spieler</option>
+              <option value="6">6 Spieler</option>
+              <option value="7">7 Spieler</option>
+              <option value="8">8 Spieler</option>
+              <option value="9">9 Spieler</option>
+              <option value="10">10 Spieler</option>
+              <option value="11">11 Spieler</option>
+              <option value="12">12 Spieler</option>
+              <option value="13">13 Spieler</option>
+              <option value="14">14 Spieler</option>
+              <option value="15">15 Spieler</option>
+              <option value="16">16 Spieler</option>
+              <option value="17">17 Spieler</option>
+              <option value="18">18 Spieler</option>
+              <option value="19">19 Spieler</option>
+              <option value="20">20 Spieler</option>
+            </select>
+          </label>
+          <label class="field">
+            Fragen pro Runde
+            <input id="pRoundCount" class="p-input" type="number" min="1" max="500" value="20" />
+          </label>
+          <label class="field">
+            Spielmodus
+            <select id="pGameMode">
+              <option value="sequential">Abwechselnd (Zufall)</option>
+              <option value="board">Kategorienbrett</option>
+            </select>
+          </label>
+          <label class="field">
+            Fragetyp
+            <select id="pQuestionType">
+              <option value="all">Gemischt (MC + Freitext)</option>
+              <option value="mc">Nur Auswahl (MC)</option>
+              <option value="text">Nur Freitext</option>
+            </select>
+          </label>
+          <label class="field">
+            <span><input id="pIncludeAudio" type="checkbox" checked /> Lokale Audiofragen</span>
+          </label>
+          <button id="pBtnStartGame" class="btn-primary btn-lg">▶ Spiel starten</button>
+          <button id="pBtnTestGame" class="btn-warn btn-lg">🧪 Test-Quiz (3 Fragen)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Board Control on Phone -->
+    <section id="pViewBoard" class="p-card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <h2 id="pBoardTitle" style="margin:0;">Kategorie wählen</h2>
+        <button id="pBtnRandomBoard" class="btn-primary btn-sm">🎲 Zufällig</button>
+      </div>
+      <div id="pBoardGrid" class="p-board-grid"></div>
+      <button id="pBtnBoardLobby" class="btn-sm">⏹ Zur Lobby</button>
+    </section>
+
+    <!-- Paused / Absent -->
+    <section id="pViewWait" class="p-card hidden" style="text-align:center;">
+      <div id="pWaitIcon" style="font-size:2.6rem;">⏸</div>
+      <h2 id="pWaitTitle" style="margin:0;">Pause</h2>
+      <p id="pWaitText" style="margin:0; color:var(--muted);"></p>
+    </section>
+
+    <!-- Answering -->
+    <section id="pViewAnswer" class="p-card hidden">
+      <div class="p-answer-layout">
+        <div class="p-answer-left">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+            <span id="pQCat" class="badge accent"></span>
+            <span id="pQPts" class="badge gold"></span>
+          </div>
+          <div id="pQText" class="p-question"></div>
+          <div id="pAudioHint" class="badge warn hidden" style="align-self:flex-start;">
+            🎧 Audio läuft über den Fernseher!
+          </div>
+        </div>
+        <div class="p-answer-right">
+          <div id="pMcBox" class="p-mc-grid hidden"></div>
+
+          <div id="pTextBox" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+            <input
+              id="pAnswerInput"
+              class="p-input"
+              type="text"
+              maxlength="180"
+              placeholder="Deine Antwort eintippen…"
+              spellcheck="true"
+              autocorrect="on"
+              autocapitalize="sentences"
+              enterkeyhint="send"
+            />
+            <button id="pBtnSendText" class="btn-primary btn-lg">Antwort absenden</button>
+          </div>
+
+          <div class="p-action-row">
+            <button id="pBtnDontKnow" class="btn-bad">🤷 Weiß ich nicht</button>
+            <button id="pBtnForceEval" class="btn-sm">⏭ Auswerten</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Submitted / waiting for others -->
+    <section id="pViewSubmitted" class="p-card hidden" style="text-align:center;">
+      <div style="font-size:2.4rem;">✅</div>
+      <h2 style="margin:0;">Antwort gespeichert!</h2>
+      <p id="pSubEcho" style="margin:0; font-size:1.15rem; font-weight:700; color:var(--accent);"></p>
+      <p style="margin:0; color:var(--muted);">Warte auf die anderen Spieler…</p>
+      <button id="pBtnWaitForceEval" class="btn-sm" style="align-self:center;">⏭ Eingabe jetzt beenden &amp; auswerten</button>
+    </section>
+
+    <!-- Evaluation + Unanimous Voting -->
+    <section id="pViewEval" class="p-card hidden">
+      <div class="p-eval-layout">
+        <div class="p-eval-left">
+          <div id="pEvalBadge" class="badge" style="align-self:flex-start; font-size:1.05rem;"></div>
+          <div style="color:var(--muted); font-size:0.9rem;">Richtige Antwort:</div>
+          <div id="pEvalCorrect" class="p-eval-answer"></div>
+          <div id="pEvalMine" style="font-size:0.98rem; color:var(--muted);"></div>
+          <div id="pEvalPoints" style="font-size:1.25rem; font-weight:800; color:var(--gold);"></div>
+        </div>
+
+        <div class="p-eval-right">
+          <div id="pVoteBox" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
+            <div style="font-weight:800; font-size:0.95rem; color:#fde68a;">
+              Abstimmung (nur einstimmig „Richtig“ zählt):
+            </div>
+            <div id="pVoteList" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+
+          <div class="p-action-row" style="margin-top:6px;">
+            <button id="pBtnFinalizeNext" class="btn-primary btn-lg" style="flex:1;">Nächste Frage →</button>
+          </div>
+          <div class="p-action-row">
+            <button id="pBtnUndo" class="btn-sm hidden">↩ Rückgängig</button>
+            <button id="pBtnEvalLobby" class="btn-sm">⏹ Lobby</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary -->
+    <section id="pViewSummary" class="p-card hidden">
+      <div class="p-split">
+        <div class="p-split-main" style="align-items:stretch; text-align:left;">
+          <h2 id="pSummaryTitle" style="margin:0; text-align:center;">🏆 Endstand</h2>
+          <div id="pLeaderboard" style="display:flex; flex-direction:column; gap:8px; margin-top:8px;"></div>
+          <p id="pSummaryModeratorStatus" class="p-moderator-status" style="text-align:center;"></p>
+          <button id="pBtnSummaryClaimModerator" class="btn-primary btn-lg hidden">🎤 Moderator für nächste Runde werden</button>
+        </div>
+        <div id="pSummaryModeratorControls" class="p-split-side hidden">
+          <button id="pBtnRestartSame" class="btn-primary btn-lg">🔁 Neue Runde</button>
+          <button id="pBtnSummaryTest" class="btn-warn">🧪 Test-Quiz</button>
+          <button id="pBtnSummaryLobby" class="btn-sm">⏹ Zur Lobby</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/js/rest-client.js"></script>
+  <script src="/js/player.js"></script>
+</body>
+</html>

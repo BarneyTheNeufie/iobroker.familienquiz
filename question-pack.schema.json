@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Familienquiz Question Pack",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "questions"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "question": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "difficulty",
+        "points",
+        "type",
+        "question",
+        "answer",
+        "accepted_answers",
+        "source",
+        "source_url",
+        "explanation"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "difficulty": {
+          "enum": [
+            "leicht",
+            "mittel",
+            "schwer",
+            "experte"
+          ]
+        },
+        "points": {
+          "enum": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        "type": {
+          "enum": [
+            "mc",
+            "text"
+          ]
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accepted_answers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "difficulty": {
+                "const": "leicht"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "points": {
+                "const": 100
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "difficulty": {
+                "const": "mittel"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "points": {
+                "const": 200
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "difficulty": {
+                "const": "schwer"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "points": {
+                "const": 300
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "difficulty": {
+                "const": "experte"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "points": {
+                "const": 400
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "mc"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "options"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "options"
+              ]
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    }
+  }
+}
