@@ -1,8 +1,9 @@
 {
   "common": {
     "name": "familienquiz",
-    "version": "1.3.2",
+    "version": "1.3.3",
     "title": "Familienquiz",
+    "icon": "familienquiz.jpeg",
     "titleLang": {
       "de": "Familienquiz",
       "en": "Family Quiz"

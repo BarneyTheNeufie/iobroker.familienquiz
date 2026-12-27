@@ -76,4 +76,4 @@ Weitere Details: [Adapterbetrieb](docs/ADAPTER.md) und [Fragenpakete](docs/FRAGE
 
 ## Logo und Lizenz
 
-Das Familienquiz verwendet das bereitgestellte Barney-The-Neufie-Logo. Der Adaptercode wird unter MIT lizenziert; das Logo ist marken-/urheberrechtliches Material und wird durch die MIT-Lizenz nicht zur beliebigen Weiterverwendung freigegeben.
+Das Familienquiz verwendet das bereitgestellte ioBroker-Familienquiz-Logo als Instanzsymbol und in den Browseroberflächen. Der Adaptercode wird unter MIT lizenziert; das Logo ist Marken-/Urheberrechtsmaterial und wird durch die MIT-Lizenz nicht zur beliebigen Weiterverwendung freigegeben.
