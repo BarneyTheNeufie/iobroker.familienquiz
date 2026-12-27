@@ -39,12 +39,14 @@ test('version and pre-join phone state expose the package version and question p
   const versionResponse = await fetch(`${base}/api/version`);
   const hostResponse = await fetch(`${base}/api/state?role=host`);
   const playerResponse = await fetch(`${base}/api/state?role=player`);
+  const hostState = await hostResponse.json();
   const playerState = await playerResponse.json();
 
   assert.equal((await versionResponse.json()).version, APP_VERSION);
-  assert.equal((await hostResponse.json()).appVersion, APP_VERSION);
+  assert.equal(hostState.appVersion, APP_VERSION);
   assert.equal(playerState.appVersion, APP_VERSION);
   assert.equal(playerState.joined, false);
+  assert.equal(playerState.pool.totalQuestions, hostState.pool.totalQuestions);
   assert.ok(playerState.pool.totalEligible > 0);
   assert.ok(playerState.pool.totalRemaining <= playerState.pool.totalEligible);
 });
@@ -83,15 +85,35 @@ test('REST client can join, configure player count, and remain in game after the
   const isModerator = await fetch(`${base}/api/state?role=player&playerId=${moderatorId}&clientId=test-client`);
   assert.equal((await isModerator.json()).isModerator, true);
 
-  const limit = await postAction(base, 'player:updateConfig', { maxPlayers: 4, mode: 'board' }, moderatorId);
+  const limit = await postAction(base, 'player:updateConfig', { maxPlayers: 4, roundCount: 5, mode: 'board' }, moderatorId);
   assert.equal(limit.response.status, 200);
   const configured = await fetch(`${base}/api/state?role=host`);
   const config = (await configured.json()).config;
   assert.equal(config.maxPlayers, 4);
+  assert.equal(config.roundCount, 5);
   assert.equal(config.mode, 'sequential');
 
   const removedBoardAction = await postAction(base, 'player:selectBoardCell', { category: 'Musik', difficulty: 'leicht' }, moderatorId);
   assert.equal(removedBoardAction.response.status, 403);
+
+  const normalStart = await postAction(base, 'player:startGame', null, moderatorId);
+  assert.equal(normalStart.response.status, 200);
+  for (let round = 0; round < 5; round++) {
+    const answeringState = await fetch(`${base}/api/state?role=host`);
+    const answering = await answeringState.json();
+    assert.equal(answering.phase, 'answering');
+    assert.equal(answering.targetRoundCount, 5);
+    await postAction(base, 'player:submit', { type: 'dont_know' }, playerId);
+    await postAction(base, 'player:submit', { type: 'dont_know' }, moderatorId);
+    const evaluationState = await fetch(`${base}/api/state?role=host`);
+    assert.equal((await evaluationState.json()).phase, 'evaluating');
+    await postAction(base, 'player:finalizeAndNext', null, moderatorId);
+  }
+  const finishedGameResponse = await fetch(`${base}/api/state?role=host`);
+  const finishedGame = await finishedGameResponse.json();
+  assert.equal(finishedGame.phase, 'summary');
+  assert.equal(finishedGame.questionsPlayed, 5);
+  await postAction(base, 'player:returnLobby', null, moderatorId);
 
   const start = await postAction(base, 'player:startTestGame', null, moderatorId);
   assert.equal(start.response.status, 200);
@@ -121,6 +143,9 @@ test('REST client can join, configure player count, and remain in game after the
 
 test('REST question-pack import rejects invalid questions and merges a valid pack', async () => {
   const base = await baseUrl;
+  const questionsFile = path.join(dataDir, 'questions.json');
+  const questionsBefore = JSON.parse(fs.readFileSync(questionsFile, 'utf8'));
+  const existingQuestionIds = new Set(questionsBefore.map(question => question.id));
   const poolBefore = await (await fetch(`${base}/api/pool`)).json();
   const invalid = await fetch(`${base}/api/questions/import`, {
     method: 'POST',
@@ -156,6 +181,11 @@ test('REST question-pack import rejects invalid questions and merges a valid pac
   const poolAfterImport = await (await fetch(`${base}/api/pool`)).json();
   assert.equal(poolAfterImport.totalEligible, poolBefore.totalEligible + 1);
   assert.equal(poolAfterImport.totalRemaining, poolBefore.totalRemaining + 1);
+  const savedQuestions = JSON.parse(fs.readFileSync(questionsFile, 'utf8'));
+  assert.equal(savedQuestions.length, questionsBefore.length + 1);
+  const savedIds = new Set(savedQuestions.map(question => question.id));
+  for (const id of existingQuestionIds) assert.ok(savedIds.has(id));
+  assert.ok(savedIds.has('pack_music_0001'));
 
   const duplicate = await fetch(`${base}/api/questions/import`, {
     method: 'POST',
@@ -166,4 +196,5 @@ test('REST question-pack import rejects invalid questions and merges a valid pac
   const poolAfterDuplicate = await (await fetch(`${base}/api/pool`)).json();
   assert.equal(poolAfterDuplicate.totalEligible, poolAfterImport.totalEligible);
   assert.equal(poolAfterDuplicate.totalRemaining, poolAfterImport.totalRemaining);
+  assert.equal(JSON.parse(fs.readFileSync(questionsFile, 'utf8')).length, savedQuestions.length);
 });

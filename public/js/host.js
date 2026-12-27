@@ -205,8 +205,9 @@ function renderLobby(st) {
 
   const playedPool = st.pool.totalEligible - st.pool.totalRemaining;
   el('poolSummary').innerHTML = `
-    <strong>${playedPool}</strong> von <strong>${st.pool.totalEligible}</strong> Fragen gespielt ·
-    <strong>${st.pool.totalRemaining}</strong> noch offen
+    <strong>${st.pool.totalQuestions}</strong> Fragen im Katalog ·
+    <strong>${st.pool.totalRemaining}</strong> für diese Auswahl verfügbar ·
+    <strong>${playedPool}</strong> aus der Auswahl gespielt
   `;
   const onlineCount = st.players.filter(p => p.connected).length;
   el('lobbyPlayersBadge').textContent = `${onlineCount} / ${st.config.maxPlayers} Spieler verbunden`;
@@ -345,11 +346,12 @@ function renderSummary(st) {
   }).join('');
   const pool = st.pool || {};
   const totalQ = Number(pool.totalQuestions ?? pool.total ?? 0);
-  const usedQ = Number(pool.usedQuestions ?? pool.used ?? 0);
-  const unusedQ = Math.max(0, totalQ - usedQ);
+  const eligibleQ = Number(pool.totalEligible ?? totalQ);
+  const remainingQ = Number(pool.totalRemaining ?? 0);
+  const playedQ = Math.max(0, eligibleQ - remainingQ);
   const overview = el('summaryPoolOverview');
-  if (overview && totalQ > 0) {
-    overview.innerHTML = `<strong>Fragenkatalog:</strong> ${totalQ} gesamt · <span style="color:var(--ok);">${unusedQ} noch nie gefragt</span> · <span style="color:var(--muted);">${usedQ} bereits gespielt</span>`;
+  if (overview && totalQ > 0 && Number.isFinite(eligibleQ) && Number.isFinite(remainingQ)) {
+    overview.innerHTML = `<strong>Fragenkatalog:</strong> ${totalQ} gesamt · <span style="color:var(--ok);">${remainingQ} für diese Auswahl verfügbar</span> · <span style="color:var(--muted);">${playedQ} aus der Auswahl gespielt</span>`;
   }
 }
 
@@ -368,12 +370,14 @@ function renderAll(st) {
   el('testModeBadge').classList.toggle('hidden', !st.isTestGame);
 
   const poolStatus = el('questionPoolStatus');
+  const totalQuestions = Number(st.pool?.totalQuestions);
   const totalEligible = Number(st.pool?.totalEligible);
   const totalRemaining = Number(st.pool?.totalRemaining);
   if (Number.isFinite(totalEligible) && Number.isFinite(totalRemaining)) {
     const remaining = Math.max(0, Math.min(totalEligible, totalRemaining));
-    poolStatus.textContent = `${remaining} Fragen verfügbar · ${totalEligible - remaining} gespielt`;
-    poolStatus.title = `${totalEligible} Fragen in der aktuellen Auswahl`;
+    const totalLabel = Number.isFinite(totalQuestions) ? `${totalQuestions} gesamt · ` : '';
+    poolStatus.textContent = `${totalLabel}${remaining} aus der Auswahl verfügbar · ${totalEligible - remaining} gespielt`;
+    poolStatus.title = `${totalEligible} Fragen in der aktuellen Auswahl; ${totalQuestions} im Katalog`;
     poolStatus.classList.remove('hidden');
   }
 
@@ -552,7 +556,8 @@ el('questionPackInput').addEventListener('change', async (event) => {
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
     const skippedInfo = result.skipped ? ` (${result.skipped} Duplikat${result.skipped === 1 ? '' : 'e'} übersprungen)` : '';
-    showNotice({ text: `${result.imported} Fragen importiert${skippedInfo}.`, level: 'info', ts: Date.now() });
+    const importedLabel = `${result.imported} neue Frage${result.imported === 1 ? '' : 'n'} importiert`;
+    showNotice({ text: `${importedLabel}; jetzt ${result.totalQuestions} Fragen insgesamt${skippedInfo}.`, level: 'info', ts: Date.now() });
     await renderAll(await (await fetch('/api/state?role=host', { cache: 'no-store' })).json());
   } catch (error) {
     showNotice({ text: `Fragenpaket nicht importiert: ${error.message}`, level: 'error', ts: Date.now() });

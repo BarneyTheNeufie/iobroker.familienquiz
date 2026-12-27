@@ -3,7 +3,7 @@
 ## Installation aus GitHub
 
 ```bash
-iobroker url https://github.com/BarneyTheNeufie/iobroker.familienquiz/archive/refs/tags/v1.3.5.tar.gz
+iobroker url https://github.com/BarneyTheNeufie/iobroker.familienquiz/archive/refs/tags/v1.3.6.tar.gz
 iobroker add familienquiz --enabled
 ```
 

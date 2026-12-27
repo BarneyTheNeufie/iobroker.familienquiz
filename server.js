@@ -492,6 +492,7 @@ function buildPlayerPayload(playerId) {
       playerCount: connectedCount,
       maxPlayers: state.config.maxPlayers,
       pool: {
+        totalQuestions: pool.totalQuestions,
         totalEligible: pool.totalEligible,
         totalRemaining: pool.totalRemaining
       }
@@ -533,6 +534,7 @@ function buildPlayerPayload(playerId) {
     pool: {
       categories: state.config.selectedCategories,
       matrix: pool.matrix,
+      totalQuestions: pool.totalQuestions,
       totalEligible: pool.totalEligible,
       totalRemaining: pool.totalRemaining
     },

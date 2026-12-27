@@ -4,6 +4,7 @@ let playerId = localStorage.getItem(STORAGE_KEY) || null;
 let currentQId = null;
 let appVersion = null;
 let reportedAppVersion = null;
+let pendingRoundCount = null;
 
 const el = (id) => document.getElementById(id);
 
@@ -47,11 +48,14 @@ function renderPlayer(data) {
   }
 
   const poolStatus = el('pPoolStatus');
+  const totalQuestions = Number(data.pool?.totalQuestions);
   const totalEligible = Number(data.pool?.totalEligible);
   const totalRemaining = Number(data.pool?.totalRemaining);
   if (Number.isFinite(totalEligible) && Number.isFinite(totalRemaining)) {
     const remaining = Math.max(0, Math.min(totalEligible, totalRemaining));
-    poolStatus.textContent = `${remaining} Fragen verfügbar · ${totalEligible - remaining} gespielt`;
+    const totalLabel = Number.isFinite(totalQuestions) ? `${totalQuestions} gesamt · ` : '';
+    poolStatus.textContent = `${totalLabel}${remaining} aus der Auswahl verfügbar · ${totalEligible - remaining} gespielt`;
+    poolStatus.title = `${totalEligible} Fragen in der aktuellen Auswahl`;
     poolStatus.classList.remove('hidden');
   } else {
     poolStatus.classList.add('hidden');
@@ -103,9 +107,14 @@ function renderPlayer(data) {
 
   if (data.phase === 'lobby') {
     el('pLobbyTitle').textContent = `Hallo ${p.name}!`;
-    el('pLobbyText').textContent = `${data.playerCount} von ${data.maxPlayers} Spielerplätzen belegt · ${data.pool?.totalRemaining ?? 0} Fragen verfügbar.`;
+    el('pLobbyText').textContent = `${data.playerCount} von ${data.maxPlayers} Spielerplätzen belegt · ${data.pool?.totalRemaining ?? 0} aus der Auswahl verfügbar · ${data.pool?.totalQuestions ?? data.pool?.totalEligible ?? 0} Fragen im Katalog.`;
     el('pMaxPlayers').value = String(data.maxPlayers);
-    el('pRoundCount').value = String(data.roundCount);
+    if (pendingRoundCount !== null && Number.parseInt(pendingRoundCount, 10) === Number(data.roundCount)) {
+      pendingRoundCount = null;
+    }
+    if (pendingRoundCount === null && document.activeElement !== el('pRoundCount')) {
+      el('pRoundCount').value = String(data.roundCount);
+    }
     el('pQuestionType').value = data.questionTypeFilter;
     el('pIncludeAudio').checked = data.includeAudio;
     el('pModeratorStatus').textContent = data.isModerator
@@ -262,12 +271,26 @@ el('pBtnLeave').onclick = () => {
   }
 };
 
-el('pBtnStartGame').onclick = () => socket.emit('player:startGame');
-el('pBtnTestGame').onclick = () => socket.emit('player:startTestGame');
+async function startPlayerGame(isTestGame) {
+  await socket.emit('player:updateConfig', {
+    maxPlayers: el('pMaxPlayers').value,
+    roundCount: el('pRoundCount').value,
+    questionTypeFilter: el('pQuestionType').value,
+    includeAudio: el('pIncludeAudio').checked
+  });
+  socket.emit(isTestGame ? 'player:startTestGame' : 'player:startGame');
+}
+
+el('pBtnStartGame').onclick = () => startPlayerGame(false);
+el('pBtnTestGame').onclick = () => startPlayerGame(true);
 el('pBtnClaimModerator').onclick = () => socket.emit('player:claimModerator');
 el('pBtnSummaryClaimModerator').onclick = () => socket.emit('player:claimModerator');
 el('pMaxPlayers').onchange = (e) => socket.emit('player:updateConfig', { maxPlayers: e.target.value });
-el('pRoundCount').onchange = (e) => socket.emit('player:updateConfig', { roundCount: e.target.value });
+el('pRoundCount').addEventListener('input', (e) => { pendingRoundCount = e.target.value; });
+el('pRoundCount').onchange = (e) => {
+  pendingRoundCount = e.target.value;
+  socket.emit('player:updateConfig', { roundCount: e.target.value });
+};
 el('pQuestionType').onchange = (e) => socket.emit('player:updateConfig', { questionTypeFilter: e.target.value });
 el('pIncludeAudio').onchange = (e) => socket.emit('player:updateConfig', { includeAudio: e.target.checked });
 el('pBtnForceEval').onclick = () => socket.emit('player:forceEvaluate');

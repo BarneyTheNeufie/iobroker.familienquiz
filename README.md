@@ -7,7 +7,7 @@ Ein lokales Mehrspieler-Quiz für Hauptbildschirm und Smartphones. Die Browserse
 Im ioBroker-Verzeichnis:
 
 ```bash
-iobroker url https://github.com/BarneyTheNeufie/iobroker.familienquiz/archive/refs/tags/v1.3.5.tar.gz
+iobroker url https://github.com/BarneyTheNeufie/iobroker.familienquiz/archive/refs/tags/v1.3.6.tar.gz
 iobroker add familienquiz --enabled
 ```
 
@@ -44,7 +44,7 @@ In den ioBroker-Instanzeinstellungen unter **„Fragen“** führt der Import-Li
 
 - prüft Schema, Themenbereich, Schwierigkeit, Punkte, Antwort und Quellen-URL,
 - verlangt bei Multiple-Choice genau vier eindeutige Optionen mit richtiger Antwort,
-- fügt neue Fragen hinzu, überschreibt keine vorhandenen IDs,
+- ergänzt den vorhandenen Fragenbestand, löscht keine alten Fragen und überspringt doppelte IDs oder Fragetexte,
 - ist nur in der Lobby möglich.
 
 Das Paket wird im Datenverzeichnis dieser Adapterinstanz gespeichert. Gespielte Fragen und Statistiken bleiben getrennt von anderen Quizinstallationen.
