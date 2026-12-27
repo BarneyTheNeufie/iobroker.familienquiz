@@ -109,6 +109,7 @@ a { color: var(--accent); }
 .brand { display: flex; align-items: center; gap: 14px; font-size: 1.65rem; font-weight: 900; color: var(--gold); flex-wrap: wrap; }
 .brand-logo { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; background: #071426; }
 .import-questions-button { cursor: pointer; }
+.question-pool-status { font-size: 0.88rem; padding: 5px 12px; white-space: nowrap; }
 
 .badge {
   display: inline-flex; align-items: center; gap: 6px;
@@ -274,6 +275,9 @@ table.data-table th { color: var(--muted); font-size: 0.88rem; text-transform: u
 }
 .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
 .modal { background: var(--surface); border: 2px solid var(--border); border-radius: 20px; padding: 24px; width: 100%; max-width: 1040px; max-height: 88vh; overflow-y: auto; }
+.question-pack-modal { max-width: 680px; }
+.import-instructions-list { line-height: 1.65; padding-left: 1.5em; }
+.import-modal-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
 
 /* ---- Mobile Player View (/play) – volle Breite, groß & direkt unter der Frage ---- */
 .player-shell {

@@ -36,7 +36,7 @@ Unter den Einstellungen von `familienquiz.0` können Themen ausgewählt werden, 
 
 Die Instanzeinstellungen enthalten einen kopierbaren Prompt für ein KI-Modell. Ergänze darin die gewünschte Anzahl und gewünschte Themen. Der Prompt verlangt **ausschließlich** eine exportierbare JSON-Datei nach `question-pack.schema.json`, ohne Markdown-Zaun oder Begleittext. Das Beispiel `data/question-pack.example.json` zeigt ein Paket.
 
-In der Lobby des Hauptbildschirms **„Fragenpaket“** wählen und die erzeugte JSON-Datei öffnen. Der Import:
+In den ioBroker-Instanzeinstellungen unter **„Fragen“** führt der Import-Link direkt zu einer Seite mit Anleitung und Dateiauswahl. Alternativ in der Lobby des Hauptbildschirms **„Fragenpaket“** wählen und die erzeugte JSON-Datei öffnen. Der Import:
 
 - prüft Schema, Themenbereich, Schwierigkeit, Punkte, Antwort und Quellen-URL,
 - verlangt bei Multiple-Choice genau vier eindeutige Optionen mit richtiger Antwort,
@@ -44,6 +44,8 @@ In der Lobby des Hauptbildschirms **„Fragenpaket“** wählen und die erzeugte
 - ist nur in der Lobby möglich.
 
 Das Paket wird im Datenverzeichnis dieser Adapterinstanz gespeichert. Gespielte Fragen und Statistiken bleiben getrennt von anderen Quizinstallationen.
+
+Der Kopfbereich des Hauptbildschirms zeigt außerdem, wie viele Fragen aus der aktuell ausgewählten Fragenauswahl noch verfügbar sind und wie viele bereits gespielt wurden.
 
 ## Daten und Audio
 

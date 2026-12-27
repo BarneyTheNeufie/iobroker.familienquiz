@@ -12,6 +12,7 @@
       <img class="brand-logo" src="/images/logo-blau.png" alt="Barney The Neufie" />
       <span>Familienquiz</span>
       <span id="testModeBadge" class="badge warn hidden">🧪 TESTMODUS</span>
+      <span id="questionPoolStatus" class="badge accent question-pool-status hidden" aria-live="polite"></span>
       <span id="topProgress" class="badge accent hidden"></span>
     </div>
     <div class="topbar-actions">
@@ -176,6 +177,21 @@
         </div>
       </div>
       <div id="statsContent"></div>
+    </div>
+  </div>
+
+  <div id="questionPackInstructionsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="questionPackInstructionsTitle">
+    <div class="modal question-pack-modal">
+      <h2 id="questionPackInstructionsTitle">Fragenpaket importieren</h2>
+      <ol class="import-instructions-list">
+        <li>Speichere die Fragen als JSON-Datei, zum Beispiel <code>fragenpaket.json</code>.</li>
+        <li>Der Import ist nur in der Lobby möglich; während einer Runde wird er abgelehnt.</li>
+        <li>Doppelte IDs und bereits vorhandene Fragetexte werden übersprungen.</li>
+      </ol>
+      <div class="import-modal-actions">
+        <button id="btnChooseQuestionPack" class="btn-primary" type="button">JSON-Datei auswählen</button>
+        <button id="btnCloseQuestionPackInstructions" class="btn-sm" type="button">Schließen</button>
+      </div>
     </div>
   </div>
 

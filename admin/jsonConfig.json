@@ -1,54 +1,5 @@
 {
-  "i18n": {
-    "de": {
-      "serverTab": "Einstellungen",
-      "serverEnabled": "Webserver aktiv (ein- / ausschalten)",
-      "port": "REST-Port",
-      "host": "Bind-Adresse",
-      "publicHost": "Angezeigte Server-IP",
-      "categoriesTab": "Kategorien",
-      "categoriesHint": "Nur aktivierte (angehakte) Themenbereiche werden beim Starten des Quiz für die Fragenauswahl verwendet. Abgewählte Themenbereiche werden komplett ignoriert.",
-      "cat_politik": "Politik & Gesellschaft",
-      "cat_musik": "Musik",
-      "cat_geographie": "Geographie",
-      "cat_geschichte": "Geschichte",
-      "cat_wissenschaft": "Wissenschaft & Natur",
-      "cat_film": "Film, TV & Serien",
-      "cat_sport": "Sport",
-      "cat_literatur": "Literatur & Sprache",
-      "cat_alltag": "Alltag, Essen & Kultur",
-      "cat_kunst": "Kunst, Architektur & Religion",
-      "questionsTab": "Fragen",
-      "questionPrompt": "Prompt",
-      "importInstructions": "Anleitung & Dubletten-Schutz",
-      "importLinkLabel": "Fragenpaket-Import öffnen (TV-Ansicht)",
-      "serverHint": "Du kannst den Webserver hier direkt über den Schalter aktivieren/deaktivieren (Änderung speichern) oder jederzeit im laufenden Betrieb über den Datenpunkt familienquiz.0.control.enabled ein- und ausschalten. Hinweis: Wenn 'serverEnabled' deaktiviert ist, bleibt der Adapter-Status bewusst rot. Erst wenn der Webserver aktiviert ist, wechselt er auf grün."
-    },
-    "en": {
-      "serverTab": "Settings",
-      "serverEnabled": "Web server enabled (start / stop)",
-      "port": "REST port",
-      "host": "Bind address",
-      "publicHost": "Displayed server IP",
-      "categoriesTab": "Categories",
-      "categoriesHint": "Only checked topics are included when selecting questions for the quiz. Unchecked topics are ignored.",
-      "cat_politik": "Politik & Gesellschaft",
-      "cat_musik": "Musik",
-      "cat_geographie": "Geographie",
-      "cat_geschichte": "Geschichte",
-      "cat_wissenschaft": "Wissenschaft & Natur",
-      "cat_film": "Film, TV & Serien",
-      "cat_sport": "Sport",
-      "cat_literatur": "Literatur & Sprache",
-      "cat_alltag": "Alltag, Essen & Kultur",
-      "cat_kunst": "Kunst, Architektur & Religion",
-      "questionsTab": "Questions",
-      "questionPrompt": "Prompt",
-      "importInstructions": "Instructions & duplicate protection",
-      "importLinkLabel": "Open question pack import (TV view)",
-      "serverHint": "You can enable/disable the web server directly here (save changes) or toggle familienquiz.0.control.enabled at runtime. Note: While 'serverEnabled' is disabled, the adapter status intentionally stays red until the web server is enabled."
-    }
-  },
+  "i18n": true,
   "type": "tabs",
   "items": {
     "serverTab": {
@@ -183,12 +134,12 @@
           "maxRows": 10,
           "readOnly": true,
           "copyToClipboard": true,
-          "default": "1. Lasse die KI die Ausgabe als Datei fragenpaket.json speichern.\n2. Öffne anschließend die Quiz-Hauptseite (http://192.168.1.246:8096/) über den Link unten und klicke oben rechts auf den Button „📥 Fragenpaket“.\n3. Automatischer Dubletten-Schutz: Beim Import werden sowohl identische IDs als auch identische Fragetexte (ohne Groß-/Kleinschreibung und Satzzeichen) automatisch erkannt und übersprungen – doppelte Fragen werden niemals übernommen."
+          "default": "1. Speichere die KI-Ausgabe als JSON-Datei fragenpaket.json.\n2. Öffne über den Link unten den Importdialog und wähle dort die Datei aus.\n3. Der Import ist nur in der Lobby möglich. Doppelte IDs und Fragetexte werden übersprungen."
         },
         "importLink": {
           "type": "staticLink",
           "label": "importLinkLabel",
-          "href": "http://192.168.1.246:8096/",
+          "href": "http://192.168.1.246:8096/?import=questions",
           "button": true,
           "newLine": true
         }

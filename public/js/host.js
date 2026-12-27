@@ -411,6 +411,16 @@ function renderAll(st) {
   }
   el('testModeBadge').classList.toggle('hidden', !st.isTestGame);
 
+  const poolStatus = el('questionPoolStatus');
+  const totalEligible = Number(st.pool?.totalEligible);
+  const totalRemaining = Number(st.pool?.totalRemaining);
+  if (Number.isFinite(totalEligible) && Number.isFinite(totalRemaining)) {
+    const remaining = Math.max(0, Math.min(totalEligible, totalRemaining));
+    poolStatus.textContent = `${remaining} Fragen verfügbar · ${totalEligible - remaining} gespielt`;
+    poolStatus.title = `${totalEligible} Fragen in der aktuellen Auswahl`;
+    poolStatus.classList.remove('hidden');
+  }
+
   const prog = el('topProgress');
   if (st.phase === 'lobby') {
     prog.classList.add('hidden');
@@ -558,6 +568,9 @@ async function openStatsModal() {
 }
 
 setupTopbarExtras();
+if (new URLSearchParams(window.location.search).get('import') === 'questions') {
+  el('questionPackInstructionsModal').classList.remove('hidden');
+}
 
 el('btnUndo').classList.add('hidden');
 el('btnLobby').classList.add('hidden');
@@ -567,9 +580,15 @@ el('btnForceEval').classList.add('hidden');
 el('btnFinalizeNext').classList.add('hidden');
 el('btnRestartSame').parentElement.classList.add('hidden');
 
+el('btnChooseQuestionPack').onclick = () => el('questionPackInput').click();
+el('btnCloseQuestionPackInstructions').onclick = () => {
+  el('questionPackInstructionsModal').classList.add('hidden');
+};
+
 el('questionPackInput').addEventListener('change', async (event) => {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
+  el('questionPackInstructionsModal').classList.add('hidden');
   try {
     const pack = JSON.parse(await file.text());
     const response = await fetch('/api/questions/import', {
