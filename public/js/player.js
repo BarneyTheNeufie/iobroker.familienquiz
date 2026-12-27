@@ -1,4 +1,4 @@
-const PLAYER_APP_VERSION = '1.3.0';
+const PLAYER_APP_VERSION = '1.3.1';
 const socket = window.quizRest.createClient('player', () => playerId);
 const STORAGE_KEY = 'lan_quiz_player_id';
 let playerId = localStorage.getItem(STORAGE_KEY) || null;
