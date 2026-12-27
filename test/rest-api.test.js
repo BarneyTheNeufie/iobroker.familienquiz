@@ -83,10 +83,15 @@ test('REST client can join, configure player count, and remain in game after the
   const isModerator = await fetch(`${base}/api/state?role=player&playerId=${moderatorId}&clientId=test-client`);
   assert.equal((await isModerator.json()).isModerator, true);
 
-  const limit = await postAction(base, 'player:updateConfig', { maxPlayers: 4 }, moderatorId);
+  const limit = await postAction(base, 'player:updateConfig', { maxPlayers: 4, mode: 'board' }, moderatorId);
   assert.equal(limit.response.status, 200);
   const configured = await fetch(`${base}/api/state?role=host`);
-  assert.equal((await configured.json()).config.maxPlayers, 4);
+  const config = (await configured.json()).config;
+  assert.equal(config.maxPlayers, 4);
+  assert.equal(config.mode, 'sequential');
+
+  const removedBoardAction = await postAction(base, 'player:selectBoardCell', { category: 'Musik', difficulty: 'leicht' }, moderatorId);
+  assert.equal(removedBoardAction.response.status, 403);
 
   const start = await postAction(base, 'player:startTestGame', null, moderatorId);
   assert.equal(start.response.status, 200);

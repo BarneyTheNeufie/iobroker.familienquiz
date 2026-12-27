@@ -53,13 +53,6 @@
             <input id="cfgRoundCount" type="number" min="1" max="500" value="20" />
           </label>
           <label class="field">
-            Modus
-            <select id="cfgMode">
-              <option value="sequential">Abwechselnd (Zufall)</option>
-              <option value="board">Kategorienbrett</option>
-            </select>
-          </label>
-          <label class="field">
             Fragetyp
             <select id="cfgTypeFilter">
               <option value="all">Gemischt (MC + Freitext)</option>
@@ -92,17 +85,6 @@
           <div id="catChecks" class="cat-checks"></div>
         </details>
       </div>
-    </section>
-
-    <!-- BOARD -->
-    <section id="viewBoard" class="hidden">
-      <div class="board-header">
-        <div>
-          <h2 id="boardPrompt" style="margin:0; font-size:2rem;">Kategorie wählen</h2>
-        </div>
-        <button id="btnRandomFromBoard" class="btn-primary">🎲 Zufällige Frage</button>
-      </div>
-      <div id="boardGrid" class="board-grid"></div>
     </section>
 
     <!-- ANSWERING & EVALUATING -->

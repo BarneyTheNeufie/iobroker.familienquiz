@@ -7,9 +7,11 @@ Ein lokales Mehrspieler-Quiz für Hauptbildschirm und Smartphones. Die Browserse
 Im ioBroker-Verzeichnis:
 
 ```bash
-iobroker url https://github.com/BarneyTheNeufie/iobroker.familienquiz
+iobroker url https://github.com/BarneyTheNeufie/iobroker.familienquiz/archive/refs/tags/v1.3.5.tar.gz
 iobroker add familienquiz --enabled
 ```
+
+Die Tag-Archiv-URL vermeidet den npm-Hinweis für Git-Abhängigkeiten. Sie ersetzt jedoch keine Integritätsprüfung über eine Paketregistrierung.
 
 In der ioBroker-Adminoberfläche die Instanz `familienquiz.0` öffnen. Sie startet zunächst **ohne Webserver**. Schalte den Datenpunkt `familienquiz.0.control.enabled` auf `true`, wenn du das Quiz verwenden möchtest. Zum Abschalten auf `false` setzen; der HTTP-Listener wird geschlossen und der Port freigegeben.
 
@@ -24,7 +26,7 @@ Die Adapterinstanz zeigt die Quiz-URL und den Laufzustand zusätzlich in `famili
 
 ## Spielablauf und Moderator
 
-Alle Spieler geben zuerst auf dem Handy ihren Namen ein. Danach übernimmt genau eine Person durch **„Ich übernehme die Moderation“** die Moderation. Erst auf diesem Handy werden Spielerplätze und Spieloptionen eingeblendet; der Moderator kann das Quiz anschließend starten und steuern. Die übrigen Handys können normal antworten und abstimmen. Der Hauptbildschirm ist eine Anzeige ohne Spielsteuerung.
+Alle Spieler geben zuerst auf dem Handy ihren Namen ein. Danach übernimmt genau eine Person durch **„Ich übernehme die Moderation“** die Moderation. Erst auf diesem Handy werden Spielerplätze und Spieloptionen eingeblendet; der Moderator kann das Quiz anschließend starten und steuern. Die Kategorien werden vor dem Start ein- oder ausgeschaltet; Fragen und Schwierigkeitsstufen werden danach zufällig gezogen. Die übrigen Handys können normal antworten und abstimmen. Der Hauptbildschirm ist eine Anzeige ohne Spielsteuerung.
 
 Nach Ende oder Abbruch der Runde wird die Moderatorrolle freigegeben. Für die nächste Runde muss sie erneut übernommen werden.
 

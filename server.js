@@ -279,8 +279,8 @@ function getEligibleQuestions(filterCat = null, filterDiff = null) {
   });
 }
 
-function getUnusedQuestions(filterCat = null, filterDiff = null) {
-  const eligible = getEligibleQuestions(filterCat, filterDiff);
+function getUnusedQuestions() {
+  const eligible = getEligibleQuestions();
   if (state.isTestGame) {
     const usedTest = new Set(state.testQuestionIds);
     const fresh = eligible.filter(q => !usedTest.has(q.id));
@@ -595,23 +595,14 @@ function startNewGame(isTest = false) {
   state.submissions = {};
   state.evaluation = null;
 
-  if (!state.isTestGame && state.config.mode === 'board') {
-    state.phase = 'board';
-    broadcastState();
-  } else {
-    const firstQ = pickNextRandomQuestion();
-    if (!firstQ) return;
-    startQuestion(firstQ);
-  }
+  const firstQ = pickNextRandomQuestion();
+  if (!firstQ) return;
+  startQuestion(firstQ);
 }
 
-function pickNextRandomQuestion(filterCat = null, filterDiff = null) {
-  let unused = getUnusedQuestions(filterCat, filterDiff);
+function pickNextRandomQuestion() {
+  let unused = getUnusedQuestions();
   if (unused.length === 0) {
-    if (filterCat || filterDiff) {
-      broadcastNotice('In diesem Feld sind alle Fragen bereits gespielt.', 'warn');
-      return null;
-    }
     const eligible = getEligibleQuestions();
     if (eligible.length === 0) {
       broadcastNotice('Keine passenden Fragen im Pool gefunden.', 'error');
@@ -783,17 +774,12 @@ function advanceAfterQuestion() {
   state.submissions = {};
   state.evaluation = null;
 
-  if (!state.isTestGame && state.config.mode === 'board') {
-    state.phase = 'board';
-    broadcastState();
-  } else {
-    const nextQ = pickNextRandomQuestion();
-    if (!nextQ) {
-      finishGameRound();
-      return;
-    }
-    startQuestion(nextQ);
+  const nextQ = pickNextRandomQuestion();
+  if (!nextQ) {
+    finishGameRound();
+    return;
   }
+  startQuestion(nextQ);
 }
 
 function finishGameRound() {
@@ -1097,7 +1083,6 @@ function registerSocketHandlers(socket) {
     if (state.phase !== 'lobby') return;
     if (cfg.maxPlayers !== undefined) state.config.maxPlayers = Math.max(1, Math.min(20, parseInt(cfg.maxPlayers, 10) || 3));
     if (cfg.roundCount !== undefined) state.config.roundCount = Math.max(1, Math.min(500, parseInt(cfg.roundCount, 10) || 20));
-    if (cfg.mode === 'sequential' || cfg.mode === 'board') state.config.mode = cfg.mode;
     if (['all', 'mc', 'text'].includes(cfg.questionTypeFilter)) state.config.questionTypeFilter = cfg.questionTypeFilter;
     if (typeof cfg.includeAudio === 'boolean') state.config.includeAudio = cfg.includeAudio;
     if (Array.isArray(cfg.selectedCategories)) {
@@ -1123,18 +1108,6 @@ function registerSocketHandlers(socket) {
 
   socket.on('host:startGame', () => startNewGame(false));
   socket.on('host:startTestGame', () => startNewGame(true));
-
-  socket.on('host:selectBoardCell', ({ category, difficulty } = {}) => {
-    if (state.phase !== 'board') return;
-    const q = pickNextRandomQuestion(category, difficulty);
-    if (q) startQuestion(q);
-  });
-
-  socket.on('host:pickRandomQuestion', () => {
-    if (state.phase !== 'board') return;
-    const q = pickNextRandomQuestion();
-    if (q) startQuestion(q);
-  });
 
   socket.on('host:forceEvaluate', () => {
     if (state.phase === 'answering') beginEvaluation();
@@ -1224,7 +1197,6 @@ function registerSocketHandlers(socket) {
     if (!socket.data.playerId || !requireModerator(socket) || state.phase !== 'lobby') return;
     if (cfg.maxPlayers !== undefined) state.config.maxPlayers = Math.max(1, Math.min(20, parseInt(cfg.maxPlayers, 10) || state.config.maxPlayers));
     if (cfg.roundCount !== undefined) state.config.roundCount = Math.max(1, Math.min(500, parseInt(cfg.roundCount, 10) || state.config.roundCount));
-    if (cfg.mode === 'sequential' || cfg.mode === 'board') state.config.mode = cfg.mode;
     if (['all', 'mc', 'text'].includes(cfg.questionTypeFilter)) state.config.questionTypeFilter = cfg.questionTypeFilter;
     if (typeof cfg.includeAudio === 'boolean') state.config.includeAudio = cfg.includeAudio;
     broadcastState();
@@ -1340,16 +1312,6 @@ function registerSocketHandlers(socket) {
 
   socket.on('player:startGame', () => { if (requireModerator(socket)) startNewGame(false); });
   socket.on('player:startTestGame', () => { if (requireModerator(socket)) startNewGame(true); });
-  socket.on('player:selectBoardCell', ({ category, difficulty } = {}) => {
-    if (!requireModerator(socket) || state.phase !== 'board') return;
-    const q = pickNextRandomQuestion(category, difficulty);
-    if (q) startQuestion(q);
-  });
-  socket.on('player:pickRandomQuestion', () => {
-    if (!requireModerator(socket) || state.phase !== 'board') return;
-    const q = pickNextRandomQuestion();
-    if (q) startQuestion(q);
-  });
   socket.on('player:forceEvaluate', () => {
     if (requireModerator(socket) && state.phase === 'answering') beginEvaluation();
   });
@@ -1442,8 +1404,7 @@ app.post('/api/action/:event', (req, res) => {
   const playerEvents = new Set([
     'player:join', 'player:reconnect', 'player:reportVersion', 'player:updateMaxPlayers', 'player:updateConfig',
     'player:claimModerator', 'player:leave', 'player:submit', 'player:vote',
-    'player:startGame', 'player:startTestGame', 'player:selectBoardCell',
-    'player:pickRandomQuestion', 'player:forceEvaluate', 'player:finalizeAndNext',
+    'player:startGame', 'player:startTestGame', 'player:forceEvaluate', 'player:finalizeAndNext',
     'player:undo', 'player:returnLobby'
   ]);
   const hostEvents = new Set(['player:returnLobby', 'host:returnLobby']);
@@ -1453,7 +1414,7 @@ app.post('/api/action/:event', (req, res) => {
   }
   const moderatorEvents = new Set([
     'player:updateMaxPlayers', 'player:updateConfig', 'player:startGame', 'player:startTestGame',
-    'player:selectBoardCell', 'player:pickRandomQuestion', 'player:forceEvaluate',
+    'player:forceEvaluate',
     'player:finalizeAndNext', 'player:undo', 'player:returnLobby'
   ]);
   if (!isHostAction && moderatorEvents.has(eventName) && body.playerId !== state.moderatorPlayerId) {

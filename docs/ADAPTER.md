@@ -3,9 +3,11 @@
 ## Installation aus GitHub
 
 ```bash
-iobroker url https://github.com/BarneyTheNeufie/iobroker.familienquiz
+iobroker url https://github.com/BarneyTheNeufie/iobroker.familienquiz/archive/refs/tags/v1.3.5.tar.gz
 iobroker add familienquiz --enabled
 ```
+
+Die Tag-Archiv-URL vermeidet den npm-Hinweis für Git-Abhängigkeiten. Sie ersetzt jedoch keine Integritätsprüfung über eine Paketregistrierung.
 
 Danach ist die Instanz `familienquiz.0` angelegt. Port, Bind-Adresse, angezeigte IP und optionale Themen werden in der Instanzkonfiguration gesetzt. Zum Übernehmen geänderter Adaptereinstellungen die Instanz neu starten.
 

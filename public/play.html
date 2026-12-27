@@ -77,13 +77,6 @@
             <input id="pRoundCount" class="p-input" type="number" min="1" max="500" value="20" />
           </label>
           <label class="field">
-            Spielmodus
-            <select id="pGameMode">
-              <option value="sequential">Abwechselnd (Zufall)</option>
-              <option value="board">Kategorienbrett</option>
-            </select>
-          </label>
-          <label class="field">
             Fragetyp
             <select id="pQuestionType">
               <option value="all">Gemischt (MC + Freitext)</option>
@@ -98,16 +91,6 @@
           <button id="pBtnTestGame" class="btn-warn btn-lg">🧪 Test-Quiz (3 Fragen)</button>
         </div>
       </div>
-    </section>
-
-    <!-- Board Control on Phone -->
-    <section id="pViewBoard" class="p-card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-        <h2 id="pBoardTitle" style="margin:0;">Kategorie wählen</h2>
-        <button id="pBtnRandomBoard" class="btn-primary btn-sm">🎲 Zufällig</button>
-      </div>
-      <div id="pBoardGrid" class="p-board-grid"></div>
-      <button id="pBtnBoardLobby" class="btn-sm">⏹ Zur Lobby</button>
     </section>
 
     <!-- Paused / Absent -->

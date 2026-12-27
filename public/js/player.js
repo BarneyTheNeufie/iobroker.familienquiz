@@ -34,7 +34,7 @@ function showError(msg) {
 
 function hideAllViews() {
   [
-    'pViewJoin', 'pViewLobby', 'pViewBoard', 'pViewWait',
+    'pViewJoin', 'pViewLobby', 'pViewWait',
     'pViewAnswer', 'pViewSubmitted', 'pViewEval', 'pViewSummary'
   ].forEach(id => el(id).classList.add('hidden'));
 }
@@ -82,7 +82,7 @@ function renderPlayer(data) {
   el('pNameHeader').textContent = (p.isActive ? '⭐ ' : '') + p.name;
   el('pBtnLeave').classList.remove('hidden');
 
-  if (data.phase === 'answering' || data.phase === 'evaluating' || data.phase === 'board') {
+  if (data.phase === 'answering' || data.phase === 'evaluating') {
     el('pSubHeader').textContent = `Frage ${data.questionNumber} von ${data.roundCount} · ${data.questionsRemaining} offen${versionSuffix}`;
   } else if (data.phase === 'lobby') {
     el('pSubHeader').textContent = `Lobby: ${data.playerCount}/${data.maxPlayers} Spieler${versionSuffix}`;
@@ -93,7 +93,7 @@ function renderPlayer(data) {
   el('pScoreHeader').textContent = `${p.score} Pkt.`;
   el('pScoreHeader').classList.remove('hidden');
 
-  if (p.absent && (data.phase === 'answering' || data.phase === 'board')) {
+  if (p.absent && data.phase === 'answering') {
     el('pWaitIcon').textContent = '⏸';
     el('pWaitTitle').textContent = 'Du bist pausiert';
     el('pWaitText').textContent = 'Sobald du wieder aktiviert wirst, spielst du weiter.';
@@ -106,7 +106,6 @@ function renderPlayer(data) {
     el('pLobbyText').textContent = `${data.playerCount} von ${data.maxPlayers} Spielerplätzen belegt · ${data.pool?.totalRemaining ?? 0} Fragen verfügbar.`;
     el('pMaxPlayers').value = String(data.maxPlayers);
     el('pRoundCount').value = String(data.roundCount);
-    el('pGameMode').value = data.mode;
     el('pQuestionType').value = data.questionTypeFilter;
     el('pIncludeAudio').checked = data.includeAudio;
     el('pModeratorStatus').textContent = data.isModerator
@@ -117,35 +116,6 @@ function renderPlayer(data) {
     el('pBtnClaimModerator').classList.toggle('hidden', !data.canClaimModerator || data.isModerator);
     el('pModeratorControls').classList.toggle('hidden', !data.isModerator);
     el('pViewLobby').classList.remove('hidden');
-    return;
-  }
-
-  if (data.phase === 'board') {
-    if (!data.isModerator) {
-      el('pWaitIcon').textContent = '🎤';
-      el('pWaitTitle').textContent = 'Moderator wählt eine Frage';
-      el('pWaitText').textContent = 'Die Kategorienauswahl wird vom Moderator gesteuert.';
-      el('pViewWait').classList.remove('hidden');
-      return;
-    }
-    el('pBoardTitle').textContent = p.isActive ? '👉 Du bist dran – wähle!' : `${data.activePlayerName} wählt`;
-    const diffs = [
-      { key: 'leicht', pts: 100 }, { key: 'mittel', pts: 200 },
-      { key: 'schwer', pts: 300 }, { key: 'experte', pts: 400 }
-    ];
-    const grid = el('pBoardGrid');
-    grid.innerHTML = (data.pool?.categories || []).map(cat => {
-      const m = (data.pool.matrix || {})[cat] || {};
-      const btns = diffs.map(d => {
-        const rem = m[d.key]?.remaining ?? 0;
-        return `<button class="btn-sm p-diff-btn" data-cat="${escapeHtml(cat)}" data-diff="${d.key}" ${rem === 0 ? 'disabled' : ''}>${d.pts}</button>`;
-      }).join('');
-      return `<div class="p-board-cat"><div class="p-board-cat-name">${escapeHtml(cat)}</div><div class="p-diff-row">${btns}</div></div>`;
-    }).join('');
-    grid.querySelectorAll('.p-diff-btn:not(:disabled)').forEach(btn => {
-      btn.onclick = () => socket.emit('player:selectBoardCell', { category: btn.dataset.cat, difficulty: btn.dataset.diff });
-    });
-    el('pViewBoard').classList.remove('hidden');
     return;
   }
 
@@ -298,11 +268,8 @@ el('pBtnClaimModerator').onclick = () => socket.emit('player:claimModerator');
 el('pBtnSummaryClaimModerator').onclick = () => socket.emit('player:claimModerator');
 el('pMaxPlayers').onchange = (e) => socket.emit('player:updateConfig', { maxPlayers: e.target.value });
 el('pRoundCount').onchange = (e) => socket.emit('player:updateConfig', { roundCount: e.target.value });
-el('pGameMode').onchange = (e) => socket.emit('player:updateConfig', { mode: e.target.value });
 el('pQuestionType').onchange = (e) => socket.emit('player:updateConfig', { questionTypeFilter: e.target.value });
 el('pIncludeAudio').onchange = (e) => socket.emit('player:updateConfig', { includeAudio: e.target.checked });
-el('pBtnRandomBoard').onclick = () => socket.emit('player:pickRandomQuestion');
-el('pBtnBoardLobby').onclick = () => socket.emit('player:returnLobby');
 el('pBtnForceEval').onclick = () => socket.emit('player:forceEvaluate');
 el('pBtnWaitForceEval').onclick = () => socket.emit('player:forceEvaluate');
 el('pBtnFinalizeNext').onclick = () => socket.emit('player:finalizeAndNext');

@@ -150,9 +150,6 @@ function renderScoreStrip(st) {
     } else if (st.phase === 'lobby') {
       statusText = '🟢 Bereit';
       statusClass = 'submitted';
-    } else if (st.phase === 'board' && p.isActive) {
-      statusText = '👉 Wählt Frage';
-      statusClass = 'submitted';
     } else {
       statusText = p.absent ? '⏸ Pausiert' : '🟢 Online';
       statusClass = p.absent ? 'absent' : 'waiting';
@@ -181,7 +178,6 @@ function renderScoreStrip(st) {
 function renderLobby(st) {
   el('cfgMaxPlayers').value = st.config.maxPlayers;
   el('cfgRoundCount').value = st.config.roundCount;
-  el('cfgMode').value = st.config.mode;
   el('cfgTypeFilter').value = st.config.questionTypeFilter;
   el('cfgIncludeAudio').checked = st.config.includeAudio;
   el('audioPoolHint').textContent = st.pool.audioQuestions > 0
@@ -214,40 +210,6 @@ function renderLobby(st) {
   `;
   const onlineCount = st.players.filter(p => p.connected).length;
   el('lobbyPlayersBadge').textContent = `${onlineCount} / ${st.config.maxPlayers} Spieler verbunden`;
-}
-
-function renderBoard(st) {
-  const active = st.players[st.activePlayerIndex];
-  el('boardPrompt').textContent = active ? `👉 ${active.name} wählt Kategorie & Stufe` : 'Kategorie wählen';
-  const grid = el('boardGrid');
-  const diffs = [
-    { key: 'leicht', label: 'Leicht', pts: 100 },
-    { key: 'mittel', label: 'Mittel', pts: 200 },
-    { key: 'schwer', label: 'Schwer', pts: 300 },
-    { key: 'experte', label: 'Experte', pts: 400 }
-  ];
-  grid.innerHTML = st.config.selectedCategories.map(cat => {
-    const m = st.pool.matrix[cat] || {};
-    const btns = diffs.map(d => {
-      const rem = m[d.key]?.remaining ?? 0;
-      return `
-        <button class="diff-btn" data-cat="${escapeHtml(cat)}" data-diff="${d.key}" ${rem === 0 ? 'disabled' : ''}>
-          <span>${d.pts}</span>
-          <small>${d.label} (${rem})</small>
-        </button>
-      `;
-    }).join('');
-    return `
-      <div class="board-cat-card">
-        <div class="board-cat-title">${escapeHtml(cat)}</div>
-        <div class="diff-buttons">${btns}</div>
-      </div>
-    `;
-  }).join('');
-
-  grid.querySelectorAll('.diff-btn:not(:disabled)').forEach(btn => {
-    btn.disabled = true;
-  });
 }
 
 function renderQuestion(st) {
@@ -428,14 +390,12 @@ function renderAll(st) {
   }
 
   el('viewLobby').classList.toggle('hidden', st.phase !== 'lobby');
-  el('viewBoard').classList.toggle('hidden', st.phase !== 'board');
   el('viewQuestion').classList.toggle('hidden', st.phase !== 'answering' && st.phase !== 'evaluating');
   el('viewSummary').classList.toggle('hidden', st.phase !== 'summary');
 
   renderScoreStrip(st);
 
   if (st.phase === 'lobby') renderLobby(st);
-  else if (st.phase === 'board') renderBoard(st);
   else if (st.phase === 'answering' || st.phase === 'evaluating') renderQuestion(st);
   else if (st.phase === 'summary') renderSummary(st);
 }
@@ -569,7 +529,6 @@ if (new URLSearchParams(window.location.search).get('import') === 'questions') {
 el('btnUndo').classList.add('hidden');
 el('btnLobby').classList.add('hidden');
 document.querySelector('.tv-setup-card').classList.add('hidden');
-el('btnRandomFromBoard').classList.add('hidden');
 el('btnForceEval').classList.add('hidden');
 el('btnFinalizeNext').classList.add('hidden');
 el('btnRestartSame').parentElement.classList.add('hidden');
@@ -604,7 +563,6 @@ el('questionPackInput').addEventListener('change', async (event) => {
 
 el('cfgMaxPlayers').onchange = (e) => socket.emit('host:updateConfig', { maxPlayers: e.target.value });
 el('cfgRoundCount').onchange = (e) => socket.emit('host:updateConfig', { roundCount: e.target.value });
-el('cfgMode').onchange = (e) => socket.emit('host:updateConfig', { mode: e.target.value });
 el('cfgTypeFilter').onchange = (e) => socket.emit('host:updateConfig', { questionTypeFilter: e.target.value });
 el('cfgIncludeAudio').onchange = (e) => socket.emit('host:updateConfig', { includeAudio: e.target.checked });
 
@@ -619,7 +577,6 @@ el('btnStartGame').onclick = () => socket.emit('host:startGame');
 el('btnTestGame').onclick = () => socket.emit('host:startTestGame');
 el('btnSummaryTest').onclick = () => socket.emit('host:startTestGame');
 el('btnRestartSame').onclick = () => socket.emit('host:startGame');
-el('btnRandomFromBoard').onclick = () => socket.emit('host:pickRandomQuestion');
 el('btnForceEval').onclick = () => socket.emit('host:forceEvaluate');
 el('btnFinalizeNext').onclick = () => socket.emit('host:finalizeAndNext');
 el('btnUndo').onclick = () => socket.emit('host:undo');
