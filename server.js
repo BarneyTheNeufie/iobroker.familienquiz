@@ -7,7 +7,7 @@ const crypto = require('crypto');
 const QRCode = require('qrcode');
 
 const APP_VERSION = '1.3.0';
-const PORT = parseInt(process.env.PORT || '8095', 10);
+const PORT = parseInt(process.env.PORT || '8096', 10);
 const DATA_DIR = process.env.QUIZ_DATA_DIR || path.join(__dirname, 'data');
 const AUDIO_DIR = process.env.QUIZ_AUDIO_DIR || path.join(__dirname, 'media', 'audio');
 const QUESTIONS_FILE = path.join(DATA_DIR, 'questions.json');
@@ -1005,8 +1005,17 @@ app.post('/api/questions/import', (req, res) => {
     return res.status(400).json({ error: 'Erwartet wird ein JSON-Objekt mit schemaVersion 1 und einem nicht leeren questions-Array.' });
   }
 
+  const normalizeQuestionText = text => String(text || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .replace(/[?.!,;:„“"']/g, '');
   const existingIds = new Set(baseQuestions.map(question => question.id));
+  const existingTexts = new Set(baseQuestions.map(question => normalizeQuestionText(question.question)));
   const incomingIds = new Set();
+  const incomingTexts = new Set();
+  const acceptedQuestions = [];
+  let skipped = 0;
   const validDifficulties = new Set(['leicht', 'mittel', 'schwer', 'experte']);
   const pointsByDifficulty = { leicht: 100, mittel: 200, schwer: 300, experte: 400 };
   const availableCategories = new Set(getAvailableCategories());
@@ -1018,10 +1027,12 @@ app.post('/api/questions/import', (req, res) => {
     if (typeof question.id !== 'string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(question.id)) {
       return res.status(400).json({ error: `Frage ${position} hat keine gültige ID.` });
     }
-    if (existingIds.has(question.id) || incomingIds.has(question.id)) {
-      return res.status(409).json({ error: `Die Fragen-ID "${question.id}" ist bereits vorhanden oder doppelt im Paket.` });
+    const normalizedText = normalizeQuestionText(question.question);
+    if (existingIds.has(question.id) || incomingIds.has(question.id)
+      || (normalizedText && (existingTexts.has(normalizedText) || incomingTexts.has(normalizedText)))) {
+      skipped++;
+      continue;
     }
-    incomingIds.add(question.id);
     if (typeof question.category !== 'string' || !availableCategories.has(question.category)) {
       return res.status(400).json({ error: `Frage ${position} verwendet einen unbekannten Themenbereich.` });
     }
@@ -1055,13 +1066,18 @@ app.post('/api/questions/import', (req, res) => {
       || typeof question.source_url !== 'string' || !/^https?:\/\//i.test(question.source_url)) {
       return res.status(400).json({ error: `Frage ${position} benötigt Quelle und eine gültige http(s)-Quellen-URL.` });
     }
+    incomingIds.add(question.id);
+    if (normalizedText) incomingTexts.add(normalizedText);
+    acceptedQuestions.push(question);
   }
 
-  baseQuestions = [...baseQuestions, ...pack.questions];
-  writeJsonAtomic(QUESTIONS_FILE, baseQuestions);
-  loadDataPool();
-  broadcastState();
-  res.status(201).json({ ok: true, imported: pack.questions.length, totalQuestions: allQuestions.length });
+  if (acceptedQuestions.length > 0) {
+    baseQuestions = [...baseQuestions, ...acceptedQuestions];
+    writeJsonAtomic(QUESTIONS_FILE, baseQuestions);
+    loadDataPool();
+    broadcastState();
+  }
+  res.status(201).json({ ok: true, imported: acceptedQuestions.length, skipped, totalQuestions: allQuestions.length });
 });
 
 // --- REST-backed game action handlers ---
@@ -1426,7 +1442,9 @@ app.post('/api/action/:event', (req, res) => {
     'player:pickRandomQuestion', 'player:forceEvaluate', 'player:finalizeAndNext',
     'player:undo', 'player:returnLobby'
   ]);
-  if (body.role !== 'player' || !playerEvents.has(eventName)) {
+  const hostEvents = new Set(['player:returnLobby', 'host:returnLobby']);
+  const isHostAction = body.role === 'host' && hostEvents.has(eventName);
+  if (!isHostAction && (body.role !== 'player' || !playerEvents.has(eventName))) {
     return res.status(403).json({ error: 'Diese Aktion ist für die Browserrolle nicht freigegeben.' });
   }
   const moderatorEvents = new Set([
@@ -1434,10 +1452,10 @@ app.post('/api/action/:event', (req, res) => {
     'player:selectBoardCell', 'player:pickRandomQuestion', 'player:forceEvaluate',
     'player:finalizeAndNext', 'player:undo', 'player:returnLobby'
   ]);
-  if (moderatorEvents.has(eventName) && body.playerId !== state.moderatorPlayerId) {
+  if (!isHostAction && moderatorEvents.has(eventName) && body.playerId !== state.moderatorPlayerId) {
     return res.status(403).json({ error: 'Nur der Moderator darf das Quiz steuern.' });
   }
-  if (eventName !== 'player:join' && !body.playerId) {
+  if (!isHostAction && eventName !== 'player:join' && !body.playerId) {
     return res.status(400).json({ error: 'Spieler-ID fehlt.' });
   }
   const actionSocket = {

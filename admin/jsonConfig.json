@@ -1,28 +1,50 @@
 {
   "i18n": {
     "de": {
-      "serverTab": "Webserver",
+      "serverTab": "Einstellungen / Webserver",
+      "serverEnabled": "Webserver aktiv (ein- / ausschalten)",
       "port": "REST-Port",
       "host": "Bind-Adresse",
       "publicHost": "Angezeigte Server-IP",
       "categoriesTab": "Themenbereiche",
-      "selectedCategories": "Im Quiz berücksichtigte Themen",
+      "categoriesHint": "Nur aktivierte (angehakte) Themenbereiche werden beim Starten des Quiz für die Fragenauswahl verwendet. Abgewählte Themenbereiche werden komplett ignoriert.",
+      "cat_politik": "Politik & Gesellschaft",
+      "cat_musik": "Musik",
+      "cat_geographie": "Geographie",
+      "cat_geschichte": "Geschichte",
+      "cat_wissenschaft": "Wissenschaft & Natur",
+      "cat_film": "Film, TV & Serien",
+      "cat_sport": "Sport",
+      "cat_literatur": "Literatur & Sprache",
+      "cat_alltag": "Alltag, Essen & Kultur",
+      "cat_kunst": "Kunst, Architektur & Religion",
       "questionsTab": "Fragenpakete",
       "questionPrompt": "Prompt zum Erzeugen eines Fragenpakets",
-      "importInstructions": "Fragenpaket importieren",
-      "serverHint": "Der Webserver startet standardmäßig ausgeschaltet. Über familienquiz.0.control.enabled kannst du ihn bei Bedarf ein- und ausschalten."
+      "importInstructions": "Fragenpaket importieren & Dubletten-Schutz",
+      "serverHint": "Du kannst den Webserver hier direkt über den Schalter aktivieren/deaktivieren (Änderung speichern) oder jederzeit im laufenden Betrieb über den Datenpunkt familienquiz.0.control.enabled ein- und ausschalten."
     },
     "en": {
-      "serverTab": "Web server",
+      "serverTab": "Settings / Web server",
+      "serverEnabled": "Web server enabled (start / stop)",
       "port": "REST port",
       "host": "Bind address",
       "publicHost": "Displayed server IP",
       "categoriesTab": "Topics",
-      "selectedCategories": "Topics included in the quiz",
+      "categoriesHint": "Only checked topics are included when selecting questions for the quiz. Unchecked topics are ignored.",
+      "cat_politik": "Politik & Gesellschaft",
+      "cat_musik": "Musik",
+      "cat_geographie": "Geographie",
+      "cat_geschichte": "Geschichte",
+      "cat_wissenschaft": "Wissenschaft & Natur",
+      "cat_film": "Film, TV & Serien",
+      "cat_sport": "Sport",
+      "cat_literatur": "Literatur & Sprache",
+      "cat_alltag": "Alltag, Essen & Kultur",
+      "cat_kunst": "Kunst, Architektur & Religion",
       "questionsTab": "Question packs",
       "questionPrompt": "Prompt for generating a question pack",
-      "importInstructions": "Import a question pack",
-      "serverHint": "The web server is disabled by default. Toggle familienquiz.0.control.enabled to start or stop it."
+      "importInstructions": "Import question pack & duplicate protection",
+      "serverHint": "You can enable/disable the web server directly here (save changes) or toggle familienquiz.0.control.enabled at runtime."
     }
   },
   "type": "tabs",
@@ -37,14 +59,21 @@
           "minRows": 2,
           "maxRows": 4,
           "readOnly": true,
-          "default": "Der Webserver startet standardmäßig ausgeschaltet. Über familienquiz.0.control.enabled kannst du ihn bei Bedarf ein- und ausschalten."
+          "default": "Du kannst den Webserver hier direkt über den Schalter aktivieren/deaktivieren (Änderung speichern) oder jederzeit im laufenden Betrieb über den Datenpunkt familienquiz.0.control.enabled ein- und ausschalten."
+        },
+        "serverEnabled": {
+          "type": "checkbox",
+          "label": "serverEnabled",
+          "default": false,
+          "newLine": true
         },
         "port": {
           "type": "port",
           "label": "port",
           "default": 8096,
           "min": 1,
-          "max": 65535
+          "max": 65535,
+          "newLine": true
         },
         "host": {
           "type": "text",
@@ -62,34 +91,73 @@
       "type": "panel",
       "label": "categoriesTab",
       "items": {
-        "selectedCategories": {
-          "type": "select",
-          "label": "selectedCategories",
-          "multiple": true,
-          "options": [
-            { "label": "Politik & Gesellschaft", "value": "Politik & Gesellschaft" },
-            { "label": "Musik", "value": "Musik" },
-            { "label": "Geographie", "value": "Geographie" },
-            { "label": "Geschichte", "value": "Geschichte" },
-            { "label": "Wissenschaft & Natur", "value": "Wissenschaft & Natur" },
-            { "label": "Film, TV & Serien", "value": "Film, TV & Serien" },
-            { "label": "Sport", "value": "Sport" },
-            { "label": "Literatur & Sprache", "value": "Literatur & Sprache" },
-            { "label": "Alltag, Essen & Kultur", "value": "Alltag, Essen & Kultur" },
-            { "label": "Kunst, Architektur & Religion", "value": "Kunst, Architektur & Religion" }
-          ],
-          "default": [
-            "Politik & Gesellschaft",
-            "Musik",
-            "Geographie",
-            "Geschichte",
-            "Wissenschaft & Natur",
-            "Film, TV & Serien",
-            "Sport",
-            "Literatur & Sprache",
-            "Alltag, Essen & Kultur",
-            "Kunst, Architektur & Religion"
-          ]
+        "_categoriesHint": {
+          "type": "text",
+          "label": "categoriesHint",
+          "minRows": 2,
+          "maxRows": 3,
+          "readOnly": true,
+          "default": "Nur aktivierte (angehakte) Themenbereiche werden beim Starten des Quiz für die Fragenauswahl verwendet. Abgewählte Themenbereiche werden komplett ignoriert."
+        },
+        "cat_politik": {
+          "type": "checkbox",
+          "label": "cat_politik",
+          "default": true,
+          "newLine": true
+        },
+        "cat_musik": {
+          "type": "checkbox",
+          "label": "cat_musik",
+          "default": true,
+          "newLine": true
+        },
+        "cat_geographie": {
+          "type": "checkbox",
+          "label": "cat_geographie",
+          "default": true,
+          "newLine": true
+        },
+        "cat_geschichte": {
+          "type": "checkbox",
+          "label": "cat_geschichte",
+          "default": true,
+          "newLine": true
+        },
+        "cat_wissenschaft": {
+          "type": "checkbox",
+          "label": "cat_wissenschaft",
+          "default": true,
+          "newLine": true
+        },
+        "cat_film": {
+          "type": "checkbox",
+          "label": "cat_film",
+          "default": true,
+          "newLine": true
+        },
+        "cat_sport": {
+          "type": "checkbox",
+          "label": "cat_sport",
+          "default": true,
+          "newLine": true
+        },
+        "cat_literatur": {
+          "type": "checkbox",
+          "label": "cat_literatur",
+          "default": true,
+          "newLine": true
+        },
+        "cat_alltag": {
+          "type": "checkbox",
+          "label": "cat_alltag",
+          "default": true,
+          "newLine": true
+        },
+        "cat_kunst": {
+          "type": "checkbox",
+          "label": "cat_kunst",
+          "default": true,
+          "newLine": true
         }
       }
     },
@@ -109,11 +177,11 @@
         "importInstructions": {
           "type": "text",
           "label": "importInstructions",
-          "minRows": 4,
-          "maxRows": 8,
+          "minRows": 5,
+          "maxRows": 10,
           "readOnly": true,
           "copyToClipboard": true,
-          "default": "Lasse die KI die Ausgabe als Datei fragenpaket.json speichern. Öffne anschließend die Quiz-Hauptseite und wähle oben „Fragenpaket“; das JSON wird validiert und ohne Überschreiben bereits vorhandener IDs hinzugefügt. Erwartet wird ein Objekt mit schemaVersion=1 und einem questions-Array."
+          "default": "1. Lasse die KI die Ausgabe als Datei fragenpaket.json speichern.\n2. Öffne anschließend die Quiz-Hauptseite (http://<Server-IP>:<Port>/) und klicke oben rechts auf den Button „📥 Fragenpaket“.\n3. Automatischer Dubletten-Schutz: Beim Import werden sowohl identische IDs als auch identische Fragetexte (ohne Groß-/Kleinschreibung und Satzzeichen) automatisch erkannt und übersprungen – doppelte Fragen werden niemals übernommen."
         }
       }
     }

@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "familienquiz",
-    "version": "1.3.0",
+    "version": "1.3.1",
     "title": "Familienquiz",
     "titleLang": {
       "de": "Familienquiz",
@@ -49,7 +49,18 @@
       "Literatur & Sprache",
       "Alltag, Essen & Kultur",
       "Kunst, Architektur & Religion"
-    ]
+    ],
+    "serverEnabled": false,
+    "cat_politik": true,
+    "cat_musik": true,
+    "cat_geographie": true,
+    "cat_geschichte": true,
+    "cat_wissenschaft": true,
+    "cat_film": true,
+    "cat_sport": true,
+    "cat_literatur": true,
+    "cat_alltag": true,
+    "cat_kunst": true
   },
   "instanceObjects": [
     {

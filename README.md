@@ -13,7 +13,7 @@ iobroker add familienquiz --enabled
 
 In der ioBroker-Adminoberfläche die Instanz `familienquiz.0` öffnen. Sie startet zunächst **ohne Webserver**. Schalte den Datenpunkt `familienquiz.0.control.enabled` auf `true`, wenn du das Quiz verwenden möchtest. Zum Abschalten auf `false` setzen; der HTTP-Listener wird geschlossen und der Port freigegeben.
 
-Der Standardport ist `8096`. Die bestehende Watch-Voice-/REST-API auf `8093` wird vom Quizadapter nicht verwendet oder verändert. Eine ältere Quizinstallation kann während der Prüfung separat auf `8095` betrieben werden.
+Der Standardport ist `8096` (auch beim eigenständigen Start mit `npm start`). Die bestehende Watch-Voice-/REST-API auf `8093` wird vom Quizadapter nicht verwendet oder verändert.
 
 Wenn der Webserver eingeschaltet ist:
 

@@ -1,4 +1,4 @@
-const HOST_VERSION = '1.3.0';
+const HOST_VERSION = '1.3.1';
 const SEASON_ORDER = ['winter', 'spring', 'summer', 'autumn'];
 const SEASON_META = {
   winter: { label: '❄️ Winter' },
@@ -382,6 +382,14 @@ function renderSummary(st) {
       </div>
     `;
   }).join('');
+  const pool = st.pool || {};
+  const totalQ = Number(pool.totalQuestions ?? pool.total ?? 0);
+  const usedQ = Number(pool.usedQuestions ?? pool.used ?? 0);
+  const unusedQ = Math.max(0, totalQ - usedQ);
+  const overview = el('summaryPoolOverview');
+  if (overview && totalQ > 0) {
+    overview.innerHTML = `<strong>Fragenkatalog:</strong> ${totalQ} gesamt · <span style="color:var(--ok);">${unusedQ} noch nie gefragt</span> · <span style="color:var(--muted);">${usedQ} bereits gespielt</span>`;
+  }
 }
 
 function renderAll(st) {
@@ -571,7 +579,8 @@ el('questionPackInput').addEventListener('change', async (event) => {
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
-    showNotice({ text: `${result.imported} Fragen importiert.`, level: 'info', ts: Date.now() });
+    const skippedInfo = result.skipped ? ` (${result.skipped} Duplikat${result.skipped === 1 ? '' : 'e'} übersprungen)` : '';
+    showNotice({ text: `${result.imported} Fragen importiert${skippedInfo}.`, level: 'info', ts: Date.now() });
     await renderAll(await (await fetch('/api/state?role=host', { cache: 'no-store' })).json());
   } catch (error) {
     showNotice({ text: `Fragenpaket nicht importiert: ${error.message}`, level: 'error', ts: Date.now() });

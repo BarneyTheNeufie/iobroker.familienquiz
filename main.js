@@ -4,6 +4,19 @@ const fs = require('fs');
 const path = require('path');
 const utils = require('@iobroker/adapter-core');
 
+const CATEGORY_MAP = [
+  ['cat_politik', 'Politik & Gesellschaft'],
+  ['cat_musik', 'Musik'],
+  ['cat_geographie', 'Geographie'],
+  ['cat_geschichte', 'Geschichte'],
+  ['cat_wissenschaft', 'Wissenschaft & Natur'],
+  ['cat_film', 'Film, TV & Serien'],
+  ['cat_sport', 'Sport'],
+  ['cat_literatur', 'Literatur & Sprache'],
+  ['cat_alltag', 'Alltag, Essen & Kultur'],
+  ['cat_kunst', 'Kunst, Architektur & Religion']
+];
+
 class QuizGame extends utils.Adapter {
   constructor(options) {
     super({ ...options, name: 'familienquiz' });
@@ -14,6 +27,14 @@ class QuizGame extends utils.Adapter {
     }));
     this.on('stateChange', (id, state) => this.onStateChange(id, state));
     this.on('unload', callback => this.onUnload(callback));
+  }
+
+  getSelectedCategories() {
+    const hasCheckboxes = CATEGORY_MAP.some(([key]) => typeof this.config[key] === 'boolean');
+    if (hasCheckboxes) {
+      return CATEGORY_MAP.filter(([key]) => this.config[key] === true).map(([, label]) => label);
+    }
+    return Array.isArray(this.config.selectedCategories) ? this.config.selectedCategories : [];
   }
 
   async onReady() {
@@ -30,10 +51,20 @@ class QuizGame extends utils.Adapter {
     }
 
     this.dataDir = dataDir;
+    const autoStart = this.config.serverEnabled === true;
     await this.setStateAsync('info.connection', false, true);
     await this.setStateAsync('info.url', '', true);
-    await this.setStateAsync('control.enabled', false, true);
+    await this.setStateAsync('control.enabled', autoStart, true);
     this.subscribeStates('control.enabled');
+
+    if (autoStart) {
+      try {
+        await this.startQuizServer();
+      } catch (err) {
+        this.log.error(`Quiz-Webserver konnte nicht gestartet werden: ${err.message}`);
+        await this.setStateAsync('control.enabled', false, true);
+      }
+    }
   }
 
   async onStateChange(id, state) {
@@ -54,7 +85,7 @@ class QuizGame extends utils.Adapter {
 
   async startQuizServer() {
     if (this.httpServer && this.httpServer.listening) return;
-    const categories = Array.isArray(this.config.selectedCategories) ? this.config.selectedCategories : [];
+    const categories = this.getSelectedCategories();
     process.env.QUIZ_DATA_DIR = this.dataDir;
     process.env.QUIZ_AUDIO_DIR = path.join(this.dataDir, 'media', 'audio');
     process.env.QUIZ_CATEGORIES = categories.join('|');
