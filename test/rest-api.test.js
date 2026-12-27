@@ -114,6 +114,8 @@ test('REST client can join, configure player count, and remain in game after the
   assert.equal(finishedGame.phase, 'summary');
   assert.equal(finishedGame.questionsPlayed, 5);
   await postAction(base, 'player:returnLobby', null, moderatorId);
+  const reclaim = await postAction(base, 'player:claimModerator', null, moderatorId);
+  assert.equal(reclaim.response.status, 200);
 
   const start = await postAction(base, 'player:startTestGame', null, moderatorId);
   assert.equal(start.response.status, 200);
