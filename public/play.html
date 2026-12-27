@@ -23,12 +23,13 @@
       </div>
     </header>
 
+    <div id="pPoolStatus" class="p-pool-status badge accent hidden" aria-live="polite"></div>
     <div id="pError" class="p-error hidden"></div>
 
     <!-- Join Screen -->
     <section id="pViewJoin" class="p-card">
       <h2 style="margin:0;">Mitspielen</h2>
-      <p style="margin:0; color:var(--muted);">Gib deinen Namen ein. Alles wird bequem vom Handy aus gesteuert.</p>
+      <p style="margin:0; color:var(--muted);">Meldet euch zuerst alle mit eurem Namen an. Danach bestimmt ihr den Moderator. Er legt anschließend Spielerplätze und Spieloptionen fest und startet das Quiz.</p>
       <div class="p-join-row">
         <input id="pNameInput" class="p-input" type="text" maxlength="24" placeholder="Dein Name" autocomplete="nickname" />
         <button id="pBtnJoin" class="btn-primary btn-lg">Beitreten</button>
@@ -43,7 +44,7 @@
           <h2 id="pLobbyTitle" style="margin:0;">Bereit!</h2>
           <p id="pLobbyText" style="margin:0; color:var(--muted);"></p>
           <p id="pModeratorStatus" class="p-moderator-status"></p>
-          <button id="pBtnClaimModerator" class="btn-primary btn-lg hidden">🎤 Moderator werden</button>
+          <button id="pBtnClaimModerator" class="btn-primary btn-lg hidden">🎤 Ich übernehme die Moderation</button>
         </div>
         <div id="pModeratorControls" class="p-split-side hidden">
           <label class="field">

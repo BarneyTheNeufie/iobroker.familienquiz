@@ -6,7 +6,7 @@ const os = require('os');
 const crypto = require('crypto');
 const QRCode = require('qrcode');
 
-const APP_VERSION = '1.3.0';
+const APP_VERSION = require('./package.json').version;
 const PORT = parseInt(process.env.PORT || '8096', 10);
 const DATA_DIR = process.env.QUIZ_DATA_DIR || path.join(__dirname, 'data');
 const AUDIO_DIR = process.env.QUIZ_AUDIO_DIR || path.join(__dirname, 'media', 'audio');
@@ -479,6 +479,7 @@ function buildPlayerPayload(playerId) {
   const player = pIdx >= 0 ? state.players[pIdx] : null;
   const progress = getProgressInfo();
   const connectedCount = state.players.filter(p => p.connected).length;
+  const pool = getPoolSummary();
 
   if (!player) {
     return {
@@ -489,13 +490,16 @@ function buildPlayerPayload(playerId) {
       moderatorClaimed: Boolean(state.moderatorPlayerId),
       lobbyFull: connectedCount >= state.config.maxPlayers,
       playerCount: connectedCount,
-      maxPlayers: state.config.maxPlayers
+      maxPlayers: state.config.maxPlayers,
+      pool: {
+        totalEligible: pool.totalEligible,
+        totalRemaining: pool.totalRemaining
+      }
     };
   }
   const sub = state.submissions[player.id];
   const reveal = state.phase === 'evaluating';
   const evalEntry = state.evaluation && state.evaluation.results ? state.evaluation.results[player.id] : null;
-  const pool = getPoolSummary();
 
   return {
     appVersion: APP_VERSION,

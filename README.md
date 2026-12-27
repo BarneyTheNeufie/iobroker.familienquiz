@@ -24,9 +24,11 @@ Die Adapterinstanz zeigt die Quiz-URL und den Laufzustand zusätzlich in `famili
 
 ## Spielablauf und Moderator
 
-Spieler treten über die Handys bei. Vor jeder neuen Runde übernimmt genau ein Spieler durch **„Moderator werden“** die Moderation. Der erste erfolgreiche Anspruch erhält die Rolle für die anstehende Runde. Nur dieses Handy erhält die Spielstart-, Nächste-Frage-, Kategorienbrett-, Auswertungs- und Lobby-Steuerung. Die übrigen Handys können normal antworten und abstimmen. Der Hauptbildschirm ist eine Anzeige ohne Spielsteuerung.
+Alle Spieler geben zuerst auf dem Handy ihren Namen ein. Danach übernimmt genau eine Person durch **„Ich übernehme die Moderation“** die Moderation. Erst auf diesem Handy werden Spielerplätze und Spieloptionen eingeblendet; der Moderator kann das Quiz anschließend starten und steuern. Die übrigen Handys können normal antworten und abstimmen. Der Hauptbildschirm ist eine Anzeige ohne Spielsteuerung.
 
 Nach Ende oder Abbruch der Runde wird die Moderatorrolle freigegeben. Für die nächste Runde muss sie erneut übernommen werden.
+
+Der Fragenpool-Zähler mit verfügbaren und bereits gespielten Fragen steht sowohl auf dem Hauptbildschirm als auch auf der Handy-Startseite, bevor ein Spieler beitritt.
 
 ## Themenbereiche
 

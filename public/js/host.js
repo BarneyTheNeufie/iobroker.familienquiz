@@ -1,4 +1,3 @@
-const HOST_VERSION = '1.3.1';
 const SEASON_ORDER = ['winter', 'spring', 'summer', 'autumn'];
 const SEASON_META = {
   winter: { label: '❄️ Winter' },
@@ -52,7 +51,7 @@ function setupTopbarExtras() {
     const badge = document.createElement('span');
     badge.id = 'hostVersionBadge';
     badge.className = 'badge accent version-badge';
-    badge.textContent = `v${HOST_VERSION}`;
+    badge.textContent = 'Version wird geladen …';
     brand.appendChild(badge);
   }
 
@@ -396,13 +395,8 @@ function renderAll(st) {
   currentState = st;
   const verBadge = el('hostVersionBadge');
   if (verBadge) {
-    if (st.appVersion && st.appVersion !== HOST_VERSION) {
-      verBadge.className = 'badge warn version-badge';
-      verBadge.textContent = `TV v${HOST_VERSION} / Server v${st.appVersion}`;
-    } else {
-      verBadge.className = 'badge accent version-badge';
-      verBadge.textContent = `v${st.appVersion || HOST_VERSION}`;
-    }
+    verBadge.className = st.appVersion ? 'badge accent version-badge' : 'badge warn version-badge';
+    verBadge.textContent = st.appVersion ? `v${st.appVersion}` : 'Version unbekannt';
   }
 
   if (st.notice && st.notice.ts !== lastNoticeTimestamp) {

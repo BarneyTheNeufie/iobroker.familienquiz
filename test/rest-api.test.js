@@ -6,6 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { after, test } = require('node:test');
 
+const APP_VERSION = require('../package.json').version;
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'quizgame-rest-'));
 fs.copyFileSync(path.join(__dirname, '..', 'data', 'questions.json'), path.join(dataDir, 'questions.json'));
 fs.copyFileSync(path.join(__dirname, '..', 'data', 'audio_tracks.json'), path.join(dataDir, 'audio_tracks.json'));
@@ -33,6 +34,21 @@ async function postAction(base, event, payload, playerId = null) {
   return { response, body: await response.json() };
 }
 
+test('version and pre-join phone state expose the package version and question pool', async () => {
+  const base = await baseUrl;
+  const versionResponse = await fetch(`${base}/api/version`);
+  const hostResponse = await fetch(`${base}/api/state?role=host`);
+  const playerResponse = await fetch(`${base}/api/state?role=player`);
+  const playerState = await playerResponse.json();
+
+  assert.equal((await versionResponse.json()).version, APP_VERSION);
+  assert.equal((await hostResponse.json()).appVersion, APP_VERSION);
+  assert.equal(playerState.appVersion, APP_VERSION);
+  assert.equal(playerState.joined, false);
+  assert.ok(playerState.pool.totalEligible > 0);
+  assert.ok(playerState.pool.totalRemaining <= playerState.pool.totalEligible);
+});
+
 test('REST client can join, configure player count, and remain in game after the first question', async () => {
   const base = await baseUrl;
   const hostResponse = await fetch(`${base}/api/state?role=host`);
@@ -42,7 +58,7 @@ test('REST client can join, configure player count, and remain in game after the
   const join = await postAction(base, 'player:join', {
     name: 'REST-Test',
     playerId: null,
-    clientVersion: '1.3.0'
+    clientVersion: APP_VERSION
   });
   assert.equal(join.response.status, 200);
   const playerId = join.body.events.find(event => event.event === 'player:assignedId').data;
@@ -51,13 +67,15 @@ test('REST client can join, configure player count, and remain in game after the
   const secondJoin = await postAction(base, 'player:join', {
     name: 'REST-Test-Moderator',
     playerId: null,
-    clientVersion: '1.3.0'
+    clientVersion: APP_VERSION
   });
   assert.equal(secondJoin.response.status, 200);
   const moderatorId = secondJoin.body.events.find(event => event.event === 'player:assignedId').data;
 
   const claim = await postAction(base, 'player:claimModerator', null, moderatorId);
   assert.equal(claim.response.status, 200);
+  const blockedConfig = await postAction(base, 'player:updateConfig', { maxPlayers: 5 }, playerId);
+  assert.equal(blockedConfig.response.status, 403);
   const rejectedClaim = await postAction(base, 'player:claimModerator', null, playerId);
   assert.equal(rejectedClaim.response.status, 400);
   const blockedStart = await postAction(base, 'player:startTestGame', null, playerId);
@@ -74,6 +92,12 @@ test('REST client can join, configure player count, and remain in game after the
   assert.equal(start.response.status, 200);
   const answering = await fetch(`${base}/api/state?role=player&playerId=${moderatorId}&clientId=test-client`);
   assert.equal((await answering.json()).phase, 'answering');
+  const blockedImport = await fetch(`${base}/api/questions/import`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({})
+  });
+  assert.equal(blockedImport.status, 409);
 
   await postAction(base, 'player:submit', { type: 'dont_know' }, playerId);
   await postAction(base, 'player:submit', { type: 'dont_know' }, moderatorId);
@@ -92,6 +116,7 @@ test('REST client can join, configure player count, and remain in game after the
 
 test('REST question-pack import rejects invalid questions and merges a valid pack', async () => {
   const base = await baseUrl;
+  const poolBefore = await (await fetch(`${base}/api/pool`)).json();
   const invalid = await fetch(`${base}/api/questions/import`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -123,6 +148,9 @@ test('REST question-pack import rejects invalid questions and merges a valid pac
   });
   assert.equal(imported.status, 201);
   assert.equal((await imported.json()).imported, 1);
+  const poolAfterImport = await (await fetch(`${base}/api/pool`)).json();
+  assert.equal(poolAfterImport.totalEligible, poolBefore.totalEligible + 1);
+  assert.equal(poolAfterImport.totalRemaining, poolBefore.totalRemaining + 1);
 
   const duplicate = await fetch(`${base}/api/questions/import`, {
     method: 'POST',
@@ -130,4 +158,7 @@ test('REST question-pack import rejects invalid questions and merges a valid pac
     body: JSON.stringify(pack)
   });
   assert.equal(duplicate.status, 201);
+  const poolAfterDuplicate = await (await fetch(`${base}/api/pool`)).json();
+  assert.equal(poolAfterDuplicate.totalEligible, poolAfterImport.totalEligible);
+  assert.equal(poolAfterDuplicate.totalRemaining, poolAfterImport.totalRemaining);
 });

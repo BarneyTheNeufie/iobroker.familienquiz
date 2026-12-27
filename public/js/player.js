@@ -1,8 +1,9 @@
-const PLAYER_APP_VERSION = '1.3.1';
 const socket = window.quizRest.createClient('player', () => playerId);
 const STORAGE_KEY = 'lan_quiz_player_id';
 let playerId = localStorage.getItem(STORAGE_KEY) || null;
 let currentQId = null;
+let appVersion = null;
+let reportedAppVersion = null;
 
 const el = (id) => document.getElementById(id);
 
@@ -39,6 +40,24 @@ function hideAllViews() {
 }
 
 function renderPlayer(data) {
+  if (data.appVersion) appVersion = data.appVersion;
+  if (data.joined && appVersion && reportedAppVersion !== appVersion) {
+    reportedAppVersion = appVersion;
+    socket.emit('player:reportVersion', { clientVersion: appVersion });
+  }
+
+  const poolStatus = el('pPoolStatus');
+  const totalEligible = Number(data.pool?.totalEligible);
+  const totalRemaining = Number(data.pool?.totalRemaining);
+  if (Number.isFinite(totalEligible) && Number.isFinite(totalRemaining)) {
+    const remaining = Math.max(0, Math.min(totalEligible, totalRemaining));
+    poolStatus.textContent = `${remaining} Fragen verfügbar · ${totalEligible - remaining} gespielt`;
+    poolStatus.classList.remove('hidden');
+  } else {
+    poolStatus.classList.add('hidden');
+  }
+
+  const versionSuffix = appVersion ? ` · v${appVersion}` : '';
   showError('');
   hideAllViews();
 
@@ -51,8 +70,8 @@ function renderPlayer(data) {
     }
     el('pNameHeader').textContent = 'Familienquiz';
     el('pSubHeader').textContent = data.phase === 'lobby'
-      ? `Plätze: ${data.playerCount} / ${data.maxPlayers} · v${PLAYER_APP_VERSION}`
-      : `Spiel läuft · v${PLAYER_APP_VERSION}`;
+      ? `Plätze: ${data.playerCount} / ${data.maxPlayers}${versionSuffix}`
+      : `Spiel läuft${versionSuffix}`;
     el('pScoreHeader').classList.add('hidden');
     el('pBtnLeave').classList.add('hidden');
     el('pViewJoin').classList.remove('hidden');
@@ -64,11 +83,11 @@ function renderPlayer(data) {
   el('pBtnLeave').classList.remove('hidden');
 
   if (data.phase === 'answering' || data.phase === 'evaluating' || data.phase === 'board') {
-    el('pSubHeader').textContent = `Frage ${data.questionNumber} von ${data.roundCount} · ${data.questionsRemaining} offen`;
+    el('pSubHeader').textContent = `Frage ${data.questionNumber} von ${data.roundCount} · ${data.questionsRemaining} offen${versionSuffix}`;
   } else if (data.phase === 'lobby') {
-    el('pSubHeader').textContent = `Lobby: ${data.playerCount}/${data.maxPlayers} Spieler`;
+    el('pSubHeader').textContent = `Lobby: ${data.playerCount}/${data.maxPlayers} Spieler${versionSuffix}`;
   } else {
-    el('pSubHeader').textContent = p.absent ? 'Pause' : 'Beendet';
+    el('pSubHeader').textContent = `${p.absent ? 'Pause' : 'Beendet'}${versionSuffix}`;
   }
 
   el('pScoreHeader').textContent = `${p.score} Pkt.`;
@@ -84,17 +103,17 @@ function renderPlayer(data) {
 
   if (data.phase === 'lobby') {
     el('pLobbyTitle').textContent = `Hallo ${p.name}!`;
-    el('pLobbyText').textContent = `${data.playerCount} von ${data.maxPlayers} verbunden · ${data.pool?.totalRemaining ?? 0} Fragen offen.`;
+    el('pLobbyText').textContent = `${data.playerCount} von ${data.maxPlayers} Spielerplätzen belegt · ${data.pool?.totalRemaining ?? 0} Fragen verfügbar.`;
     el('pMaxPlayers').value = String(data.maxPlayers);
     el('pRoundCount').value = String(data.roundCount);
     el('pGameMode').value = data.mode;
     el('pQuestionType').value = data.questionTypeFilter;
     el('pIncludeAudio').checked = data.includeAudio;
     el('pModeratorStatus').textContent = data.isModerator
-      ? 'Du bist Moderator und steuerst das Quiz für diese Runde.'
+      ? 'Du bist Moderator. Lege Spielerzahl und Spieloptionen fest und starte danach das Quiz.'
       : data.moderatorName
-        ? `Moderator: ${data.moderatorName}`
-        : 'Noch kein Moderator bestimmt.';
+        ? `Moderator: ${data.moderatorName}. Spielerzahl und Spieloptionen werden von dieser Person festgelegt.`
+        : 'Sind alle Spieler angemeldet? Bestimmt jetzt: Wer übernimmt die Moderation?';
     el('pBtnClaimModerator').classList.toggle('hidden', !data.canClaimModerator || data.isModerator);
     el('pModeratorControls').classList.toggle('hidden', !data.isModerator);
     el('pViewLobby').classList.remove('hidden');
@@ -261,7 +280,7 @@ function renderPlayer(data) {
 el('pBtnJoin').onclick = () => socket.emit('player:join', {
   name: el('pNameInput').value.trim(),
   playerId,
-  clientVersion: PLAYER_APP_VERSION
+  clientVersion: appVersion || 'unbekannt'
 });
 el('pNameInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') el('pBtnJoin').click(); });
 
@@ -308,6 +327,7 @@ socket.on('error', showError);
 socket.on('player:kicked', () => { localStorage.removeItem(STORAGE_KEY); playerId = null; showError('Du wurdest aus der Lobby entfernt.'); });
 socket.on('connect', () => {
   if (!playerId) return;
-  socket.emit('player:reconnect', { playerId, clientVersion: PLAYER_APP_VERSION });
-  socket.emit('player:reportVersion', { clientVersion: PLAYER_APP_VERSION });
+  const clientVersion = appVersion || 'unbekannt';
+  socket.emit('player:reconnect', { playerId, clientVersion });
+  socket.emit('player:reportVersion', { clientVersion });
 });
