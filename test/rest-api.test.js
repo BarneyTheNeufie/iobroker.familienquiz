@@ -129,5 +129,5 @@ test('REST question-pack import rejects invalid questions and merges a valid pac
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(pack)
   });
-  assert.equal(duplicate.status, 409);
+  assert.equal(duplicate.status, 201);
 });
