@@ -15,12 +15,14 @@ Die Tag-Archiv-URL vermeidet den npm-Hinweis für Git-Abhängigkeiten. Sie erset
 
 In der ioBroker-Adminoberfläche die Instanz `familienquiz.0` öffnen. Sie startet zunächst **ohne Webserver**. Schalte den Datenpunkt `familienquiz.0.control.enabled` auf `true`, wenn du das Quiz verwenden möchtest. Zum Abschalten auf `false` setzen; der HTTP-Listener wird geschlossen und der Port freigegeben.
 
-Der Standardport ist `8096` (auch beim eigenständigen Start mit `npm start`). Die bestehende Watch-Voice-/REST-API auf `8093` wird vom Quizadapter nicht verwendet oder verändert.
+Der Standardport ist `8096` (auch beim eigenständigen Start mit `npm start`).
 
 Wenn der Webserver eingeschaltet ist:
 
 - Hauptbildschirm: `http://<ioBroker-IP>:8096/`
 - Smartphones: `http://<ioBroker-IP>:8096/play`
+
+Eine ausführliche Anleitung mit Installation, Spielablauf und Fragenimport steht in der [Quiz-Anleitung](docs/QUIZ-ANLEITUNG.md).
 
 Die Adapterinstanz zeigt die Quiz-URL und den Laufzustand zusätzlich in `familienquiz.0.info.url` und `familienquiz.0.info.connection`.
 

@@ -28,6 +28,6 @@ Pflichtfelder:
 
 ## Importverhalten
 
-Der Import wird nur in der Lobby angenommen. Der Adapter prüft das ganze Paket, bevor er es speichert. Bereits vorhandene IDs und doppelte IDs im Paket werden abgewiesen; keine bestehende Frage wird still überschrieben. Nach erfolgreichem Import wird der Pool neu geladen und die zusätzlichen Fragen können im Quiz verwendet werden.
+Der Import wird nur in der Lobby angenommen. Der Adapter prüft das ganze Paket, bevor er es speichert. Fragen mit einer bereits vorhandenen ID oder einem bereits vorhandenen Fragetext werden übersprungen; keine bestehende Frage wird still überschrieben. Eine ungültige neue Frage lehnt das Paket ab, statt einen Teilerfolg zu speichern. Nach erfolgreichem Import wird der Pool neu geladen und die zusätzlichen Fragen können im Quiz verwendet werden.
 
 Ein Paket darf in Teilen importiert werden, solange es jeweils die Paketwurzel mit `schemaVersion` und einem nicht leeren `questions`-Array enthält. Eine fehlerhafte Frage führt zur Ablehnung des Pakets, nicht zu einem Teilerfolg.
