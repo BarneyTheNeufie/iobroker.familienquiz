@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const utils = require('@iobroker/adapter-core');
 
@@ -17,9 +18,21 @@ const CATEGORY_MAP = [
   ['cat_kunst', 'Kunst, Architektur & Religion']
 ];
 
+function detectLocalIp() {
+  const interfaces = os.networkInterfaces();
+  for (const name of Object.keys(interfaces)) {
+    for (const iface of interfaces[name] || []) {
+      if (iface.family === 'IPv4' && !iface.internal) {
+        return iface.address;
+      }
+    }
+  }
+  return '127.0.0.1';
+}
+
 class QuizGame extends utils.Adapter {
   constructor(options) {
-    super({ ...options, name: 'familienquiz' });
+    super({ ...options, name: 'familyquiz' });
     this.httpServer = null;
     this.on('ready', () => this.onReady().catch(err => {
       this.log.error(`Quiz-Webserver konnte nicht gestartet werden: ${err.message}`);
@@ -68,7 +81,7 @@ class QuizGame extends utils.Adapter {
   }
 
   async onStateChange(id, state) {
-    if (id !== 'control.enabled' || !state || state.ack) return;
+    if (id !== `${this.namespace}.control.enabled` || !state || state.ack) return;
     const enabled = state.val === true;
     await this.setStateAsync('control.enabled', enabled, true);
     if (enabled) {
@@ -90,7 +103,11 @@ class QuizGame extends utils.Adapter {
     process.env.QUIZ_AUDIO_DIR = path.join(this.dataDir, 'media', 'audio');
     process.env.QUIZ_CATEGORIES = categories.join('|');
     process.env.PORT = String(Number(this.config.port) || 8096);
-    if (this.config.publicHost) process.env.PUBLIC_HOST = this.config.publicHost;
+    if (this.config.publicHost) {
+      process.env.PUBLIC_HOST = this.config.publicHost;
+    } else {
+      delete process.env.PUBLIC_HOST;
+    }
 
     const { server, startServer } = require('./server');
     const port = Number(this.config.port) || 8096;
@@ -108,7 +125,7 @@ class QuizGame extends utils.Adapter {
       startServer({ port, host: this.config.host || '0.0.0.0' });
     });
     this.httpServer = server;
-    const publicHost = this.config.publicHost || '127.0.0.1';
+    const publicHost = (this.config.publicHost && this.config.publicHost.trim()) || detectLocalIp();
     await this.setStateAsync('info.url', `http://${publicHost}:${port}/`, true);
     await this.setStateAsync('info.connection', true, true);
     this.log.info(`Quiz-Webserver gestartet: http://${publicHost}:${port}/`);

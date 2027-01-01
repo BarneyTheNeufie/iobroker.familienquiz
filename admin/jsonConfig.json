@@ -12,7 +12,7 @@
           "minRows": 3,
           "maxRows": 5,
           "readOnly": true,
-          "default": "Du kannst den Webserver hier direkt über den Schalter aktivieren/deaktivieren (Änderung speichern) oder jederzeit im laufenden Betrieb über den Datenpunkt familienquiz.0.control.enabled ein- und ausschalten. Hinweis: Wenn 'serverEnabled' deaktiviert ist, bleibt der Adapter-Status bewusst rot. Erst wenn der Webserver aktiviert ist, wechselt er auf grün."
+          "default": "Du kannst den Webserver hier direkt über den Schalter aktivieren/deaktivieren (Änderung speichern) oder jederzeit im laufenden Betrieb über den Datenpunkt familyquiz.0.control.enabled ein- und ausschalten. Hinweis: Wenn 'serverEnabled' deaktiviert ist, bleibt der Adapter-Status bewusst rot. Erst wenn der Webserver aktiviert ist, wechselt er auf grün."
         },
         "serverEnabled": {
           "type": "checkbox",
@@ -36,7 +36,7 @@
         "publicHost": {
           "type": "text",
           "label": "publicHost",
-          "default": "192.168.1.246"
+          "default": ""
         }
       }
     },
@@ -134,12 +134,12 @@
           "maxRows": 10,
           "readOnly": true,
           "copyToClipboard": true,
-          "default": "1. Speichere die KI-Ausgabe als JSON-Datei fragenpaket.json.\n2. Öffne über den Link unten den Importdialog und wähle dort die Datei aus.\n3. Der Import ist nur in der Lobby möglich. Doppelte IDs und Fragetexte werden übersprungen."
+          "default": "1. Speichere die KI-Ausgabe als JSON-Datei fragenpaket.json.\n2. Öffne die URL aus dem Datenpunkt familyquiz.0.info.url im Browser (mit /?import=questions am Ende) oder nutze den Button unten bei lokalem Zugriff.\n3. Der Import ist nur in der Lobby möglich. Doppelte IDs und Fragetexte werden übersprungen."
         },
         "importLink": {
           "type": "staticLink",
           "label": "importLinkLabel",
-          "href": "http://192.168.1.246:8096/?import=questions",
+          "href": "http://localhost:8096/?import=questions",
           "button": true,
           "newLine": true
         }

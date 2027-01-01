@@ -1,8 +1,8 @@
 {
   "common": {
-    "name": "familienquiz",
-    "version": "1.3.6",
-    "title": "Familienquiz",
+    "name": "familyquiz",
+    "version": "1.4.0",
+    "title": "Family Quiz",
     "icon": "familienquiz.jpeg",
     "titleLang": {
       "de": "Familienquiz",
@@ -13,7 +13,7 @@
       "en": "Local family quiz with a REST API and browser interface for host and smartphones."
     },
     "authors": [
-      "Familienquiz"
+      "Barney the Neufie"
     ],
     "licenseInformation": {
       "type": "free",
@@ -22,7 +22,7 @@
     "platform": "Javascript/Node.js",
     "main": "main.js",
     "mode": "daemon",
-    "type": "web",
+    "type": "misc-data",
     "compact": true,
     "connectionType": "local",
     "dataSource": "push",
@@ -38,7 +38,7 @@
   "native": {
     "port": 8096,
     "host": "0.0.0.0",
-    "publicHost": "192.168.1.246",
+    "publicHost": "",
     "selectedCategories": [
       "Politik & Gesellschaft",
       "Musik",

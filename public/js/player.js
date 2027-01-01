@@ -78,6 +78,7 @@ function renderPlayer(data) {
       : `Spiel läuft${versionSuffix}`;
     el('pScoreHeader').classList.add('hidden');
     el('pBtnLeave').classList.add('hidden');
+    el('pJoinResetWrap').classList.toggle('hidden', data.phase === 'lobby');
     el('pViewJoin').classList.remove('hidden');
     return;
   }
@@ -268,6 +269,18 @@ el('pBtnLeave').onclick = () => {
     socket.emit('player:leave');
     localStorage.removeItem(STORAGE_KEY);
     playerId = null;
+  }
+};
+
+el('pBtnJoinReset').onclick = () => {
+  if (confirm('Aktuelles/altes Quiz wirklich beenden und eine neue Session starten?')) {
+    socket.emit('player:returnLobby');
+  }
+};
+
+el('pBtnSummaryEndQuiz').onclick = () => {
+  if (confirm('Quiz beenden und alle Spieler zur neuen Lobby zurückbringen?')) {
+    socket.emit('player:returnLobby');
   }
 };
 

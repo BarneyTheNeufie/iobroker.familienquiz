@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
   <title>Familienquiz – Spielersteuerung</title>
-  <link rel="icon" type="image/jpeg" href="/images/familienquiz.jpeg?v=1.3.6" />
+  <link rel="icon" type="image/jpeg" href="/images/familienquiz.jpeg?v=1.4.0" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
@@ -34,6 +34,10 @@
       <div class="p-join-row">
         <input id="pNameInput" class="p-input" type="text" maxlength="24" placeholder="Dein Name" autocomplete="nickname" />
         <button id="pBtnJoin" class="btn-primary btn-lg">Beitreten</button>
+      </div>
+      <div id="pJoinResetWrap" class="hidden" style="margin-top:12px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.12); text-align:center;">
+        <p style="margin:0 0 8px 0; color:var(--muted); font-size:0.9rem;">Es ist noch eine vorherige Runde aktiv oder nicht geschlossen.</p>
+        <button id="pBtnJoinReset" class="btn-sm btn-bad">🔄 Quiz beenden &amp; neue Session starten</button>
       </div>
     </section>
 
@@ -187,6 +191,7 @@
           <div id="pLeaderboard" style="display:flex; flex-direction:column; gap:8px; margin-top:8px;"></div>
           <p id="pSummaryModeratorStatus" class="p-moderator-status" style="text-align:center;"></p>
           <button id="pBtnSummaryClaimModerator" class="btn-primary btn-lg hidden">🎤 Moderator für nächste Runde werden</button>
+          <button id="pBtnSummaryEndQuiz" class="btn-sm btn-bad" style="align-self:center; margin-top:6px;">⏹ Quiz beenden &amp; neue Session starten</button>
         </div>
         <div id="pSummaryModeratorControls" class="p-split-side hidden">
           <button id="pBtnRestartSame" class="btn-primary btn-lg">🔁 Neue Runde</button>

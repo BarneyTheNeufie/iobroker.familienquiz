@@ -1,12 +1,13 @@
 {
-  "name": "iobroker.familienquiz",
-  "version": "1.3.6",
-  "description": "ioBroker-Adapter für das lokale LAN-Familienquiz mit REST-Browseroberfläche",
+  "name": "iobroker.familyquiz",
+  "version": "1.4.0",
+  "description": "ioBroker adapter for a local LAN family quiz with a REST API and browser interface",
   "main": "main.js",
   "files": [
     "admin",
     "data",
     "docs",
+    "Fragenpack",
     "io-package.json",
     "LICENSE",
     "main.js",
@@ -14,6 +15,7 @@
     "public",
     "question-pack.schema.json",
     "README.md",
+    "README_de.md",
     "scripts",
     "server.js"
   ],
