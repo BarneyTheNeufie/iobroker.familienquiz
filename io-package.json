@@ -1,9 +1,17 @@
 {
   "common": {
     "name": "familyquiz",
-    "version": "1.4.0",
+    "version": "1.4.1",
+    "tier": 3,
     "title": "Family Quiz",
     "icon": "familienquiz.jpeg",
+    "extIcon": "https://raw.githubusercontent.com/BarneyTheNeufie/ioBroker.familyquiz/main/admin/familienquiz.jpeg",
+    "news": {
+      "1.4.1": {
+        "en": "Added package and integration tests for the ioBroker adapter.",
+        "de": "Paket- und Integrationstests für den ioBroker-Adapter ergänzt."
+      }
+    },
     "titleLang": {
       "de": "Familienquiz",
       "en": "Family Quiz"

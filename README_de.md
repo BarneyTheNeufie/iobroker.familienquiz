@@ -85,3 +85,18 @@ Weitere Details: [Adapterbetrieb](docs/ADAPTER.md) und [Fragenpakete](docs/FRAGE
 ## Logo und Lizenz
 
 Das Familienquiz verwendet das bereitgestellte ioBroker-Familienquiz-Logo als Instanzsymbol und in den Browseroberflächen. Der Adaptercode wird unter MIT lizenziert; das Logo ist Marken-/Urheberrechtsmaterial und wird durch die MIT-Lizenz nicht zur beliebigen Weiterverwendung freigegeben.
+
+## Changelog
+
+### 1.4.1 (2027-01-02)
+- (BarneyTheNeufie) Import-Link in `jsonConfig.json` dynamisch gemacht
+- (BarneyTheNeufie) `author`, `repository` und Changelog für das ioBroker Latest-Repository ergänzt
+- (BarneyTheNeufie) Adapterversion synchronisiert und ioBroker-Paket- sowie Integrationstests in GitHub Actions ergänzt
+
+### 1.4.0 (2027-01-01)
+- (BarneyTheNeufie) Adapter und npm-Paket in `iobroker.familyquiz` umbenannt
+- (BarneyTheNeufie) Prüfung in `onStateChange` auf `${this.namespace}.control.enabled` korrigiert
+- (BarneyTheNeufie) Feste IP entfernt und dynamische IP-Erkennung für `info.url` ergänzt
+- (BarneyTheNeufie) Typ in `io-package.json` auf `misc-data` umgestellt
+- (BarneyTheNeufie) Buttons zum Beenden/Zurücksetzen einer Session auf der Handy-Anmelde- und Endstandseite hinzugefügt
+- (BarneyTheNeufie) Ordner `Fragenpack/` (500-Fragen-Zusatzpaket) und `README_de.md` in das npm-Paket aufgenommen

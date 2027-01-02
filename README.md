@@ -81,3 +81,18 @@ More details: [Adapter Operation](docs/ADAPTER.md) and [Question Packs](docs/FRA
 ## Logo and License
 
 Family Quiz uses the provided logo as the instance icon and in the browser interfaces. The adapter code is licensed under the MIT License; the logo is brand/copyright material and is not released for arbitrary reuse under the MIT license.
+
+## Changelog
+
+### 1.4.1 (2027-01-02)
+- (BarneyTheNeufie) Made import link in `jsonConfig.json` dynamic
+- (BarneyTheNeufie) Added `author`, `repository` and Changelog for ioBroker Latest repository compliance
+- (BarneyTheNeufie) Synchronized adapter version and added ioBroker package and integration tests to GitHub Actions
+
+### 1.4.0 (2027-01-01)
+- (BarneyTheNeufie) Rebranded adapter and npm package to `iobroker.familyquiz`
+- (BarneyTheNeufie) Fixed `onStateChange` check for `${this.namespace}.control.enabled`
+- (BarneyTheNeufie) Removed hardcoded IP and added dynamic IP detection for `info.url`
+- (BarneyTheNeufie) Changed `io-package.json` type to `misc-data`
+- (BarneyTheNeufie) Added session reset buttons on mobile join and summary screens
+- (BarneyTheNeufie) Included `Fragenpack/` (500-question bonus pack) and `README_de.md` in npm package

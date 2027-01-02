@@ -1,6 +1,14 @@
 {
   "name": "iobroker.familyquiz",
-  "version": "1.4.0",
+  "version": "1.4.1",
+  "author": {
+    "name": "Barney the Neufie",
+    "email": "info@barneytheneufie.de"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BarneyTheNeufie/ioBroker.familyquiz.git"
+  },
   "description": "ioBroker adapter for a local LAN family quiz with a REST API and browser interface",
   "main": "main.js",
   "files": [
@@ -16,15 +24,20 @@
     "question-pack.schema.json",
     "README.md",
     "README_de.md",
-    "scripts",
+    "scripts/build_questions_wikidata.py",
+    "scripts/prepare_audio.sh",
+    "scripts/validate_questions.py",
     "server.js"
   ],
   "scripts": {
     "start": "node server.js",
-    "test": "node --test",
+    "test": "node --test test/rest-api.test.js",
+    "test:package": "mocha test/package.js",
+    "test:integration": "mocha test/integration.js",
     "validate": "python3 scripts/validate_questions.py",
     "build-questions": "python3 scripts/build_questions_wikidata.py"
   },
+  "license": "MIT",
   "dependencies": {
     "@iobroker/adapter-core": "^3.4.3",
     "express": "^4.21.2",
@@ -32,5 +45,9 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "devDependencies": {
+    "@iobroker/testing": "^6.3.6",
+    "mocha": "^10.8.2"
   }
 }

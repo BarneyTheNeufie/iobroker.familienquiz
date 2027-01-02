@@ -139,7 +139,7 @@
         "importLink": {
           "type": "staticLink",
           "label": "importLinkLabel",
-          "href": "http://localhost:8096/?import=questions",
+          "href": "http://${data.publicHost || window.location.hostname}:${data.port}/?import=questions",
           "button": true,
           "newLine": true
         }
